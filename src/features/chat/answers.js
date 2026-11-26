@@ -38,7 +38,7 @@ const aliases = {
 const sizeWords = /dimensions?|\b(?:sizes?|width|height|depth|how (?:wide|tall|deep|big)|measurements?)\b|ขนาด|กว้าง|สูง|ลึก|ยาว/;
 const materialWords = /materials?|fabric|leather|wood|made (?:of|from)|วัสดุ|ทำจาก|ทำด้วย|เนื้อผ้า|หุ้มอะไร|หนังแท้|ไม้จริง/;
 const priceWords = /prices?|cost|how much|ราคา|กี่บาท|เท่าไหร่|เท่าไร/;
-const serviceWords = /service area|areas? (?:do you|you) (?:serve|cover)|where do you (?:work|serve)|work (?:in|outside)|serve |รับงาน(?:ที่|ใน|นอก|จังหวัด|พื้นที่)|พื้นที่(?:บริการ|รับงาน)|ต่างจังหวัด|ขอนแก่น|khon\s*kaen/;
+const serviceWords = /\bservice areas?|\b(?:areas?|regions?|provinces?) (?:do you|you) (?:serve|cover|service)|where do you (?:work|serve|operate|install|offer|take (?:on )?projects)|\b(?:work|operate) (?:in|outside)|\b(?:serve|cover)\b|รับงาน(?:ที่|ใน|นอก|จังหวัด|พื้นที่|ภาค|ต่างจังหวัด)|(?:ให้บริการ|ทำงาน)(?:ที่ไหน|ใน|นอก|ภาค|จังหวัด|ต่างจังหวัด)|พื้นที่(?:ให้บริการ|บริการ|รับงาน)|บริการ(?:ครอบคลุม|ใน|ที่|ภาค)|ต่างจังหวัด/;
 const locationWords = /address|location|located|directions?|\bmaps?\b|how (?:do|can) i get (?:there|to)|where (?:are you|is (?:the|your) (?:showroom|store|shop))|พิกัด|แผนที่|โลเคชั[น่]|ที่อยู่|ที่ตั้ง|อยู่(?:ที่ไหน|ตรงไหน|ไหน)|ไปยังไง|เดินทาง/;
 const visitWords = /opening|hours|\b(?:visit|appointment)\b|(?:showroom|store|shop|you) (?:open|close)|เปิด(?:กี่|วัน|ไหม|ทำการ|บริการ)|ปิด(?:กี่|วัน|ไหม)|เวลาเปิด|เวลาปิด|กี่โมง|นัดชม/;
 const emailWords = /\be-?mails?\b|(?:อี)?เมล/;
@@ -142,12 +142,13 @@ export function answerQuestion({ lang, text, context = {}, products = initialPro
   const asksStockLocation = stockLocationWords.test(query);
   const asksPickup = pickupWords.test(query);
   const inRegion = distributionRegions.test(query);
-  const projectCoverage = planning && (
-    /service area|areas? (?:do you|you) (?:serve|cover)|where do you (?:work|serve)|(?:รับงาน|ทำงาน)(?:ที่ไหน|นอก|ต่างจังหวัด)|พื้นที่(?:บริการ|รับงาน)/.test(query) ||
-    /install.{0,30}(?: in | near | outside )|serve |cover |(?:ติดตั้ง|รับทำ|รับงาน).{0,22}(?:จังหวัด|นอก|ภาค|อีสาน|กรุงเทพ|เชียงใหม่)/.test(query)
+  const asksServiceArea = serviceWords.test(query);
+  const explicitDelivery = deliveryWords.test(query.replaceAll("พร้อมส่ง", ""));
+  const projectCoverage = planning && !explicitDelivery && (
+    asksServiceArea || /\b(?:install|(?:do|can) you (?:offer|do|take|fit)).{0,45}\b(?:in|near|outside)\b|(?:ติดตั้ง|รับทำ|รับงาน|มีบริการ|ให้บริการ).{0,32}(?:ที่ไหน|แถวไหน|จังหวัด|นอก|ภาค|อีสาน|ไหม|มั้ย)|บิวท์อิน(?:ที่ไหน|จังหวัดไหน)/.test(query) ||
+    (inRegion && /available|\b(?:do|can) you\b|มีบริการ|ไหม|มั้ย/.test(query))
   );
-  const asksDelivery = !projectCoverage && (deliveryWords.test(query.replaceAll("พร้อมส่ง", "")) ||
-    (!planning && inRegion && /serve|cover|รับสินค้า|ส่ง/.test(query)));
+  const asksDelivery = explicitDelivery || (!planning && current && inRegion && asksServiceArea);
   const asksOrder = orderWords.test(query) && !isBuiltIn;
   if (asksHeadOffice || asksStockLocation || asksPickup || asksDelivery || asksOrder) {
     const lines = [];
@@ -157,8 +158,8 @@ export function answerQuestion({ lang, text, context = {}, products = initialPro
       lines.push(t("We keep our furniture in Khon Kaen city.", "สินค้าอยู่ในตัวเมืองขอนแก่น"));
     }
     if (asksDelivery) {
-      lines.push(t("Khon Kaen is our distribution hub. We plan to deliver to Northern and Northeastern Thailand. Tell us your district and province to check delivery and the fee.",
-        "ขอนแก่นเป็นศูนย์กระจายสินค้า เรามีแผนจัดส่งไปภาคเหนือและภาคอีสาน แจ้งอำเภอและจังหวัดเพื่อเช็กพื้นที่จัดส่งและค่าส่งได้เลย"));
+      lines.push(t("We ship from Khon Kaen to northern and northeastern Thailand (Isan). Send your district, province and postcode so the showroom can confirm delivery availability and the fee for your address.",
+        "เราจัดส่งเฟอร์นิเจอร์จากขอนแก่นไปภาคเหนือและภาคอีสาน แจ้งอำเภอ จังหวัด และรหัสไปรษณีย์ เพื่อให้โชว์รูมยืนยันพื้นที่จัดส่งและค่าจัดส่งตามที่อยู่ของคุณ"));
     }
     if (asksPickup) lines.push(t("Contact our team before travelling to confirm availability and the pickup location.",
       "สอบถามรุ่นที่มีและจุดรับสินค้ากับทีมงานก่อนเดินทาง"));
@@ -176,7 +177,7 @@ export function answerQuestion({ lang, text, context = {}, products = initialPro
     links.push(contactLink);
     return reply(lines.join("\n"), links, nextContext);
   }
-  if (commercialWords.test(query) && !planning) {
+  if (commercialWords.test(query) && !planning && !asksServiceArea) {
     if ((type || room || table) && /in stock|available|stock|มีของ|พร้อมส่ง|สต๊อก|สต็อก/.test(query)) {
       const results = searchCatalog(catalogQuery);
       if (results?.cards?.length) {
@@ -226,10 +227,10 @@ export function answerQuestion({ lang, text, context = {}, products = initialPro
     links.push(contactLink);
     return reply(lines.join("\n"), links, nextContext);
   }
-  if (projectCoverage || (!planning && serviceWords.test(query) && !exact && !type && !room && !table &&
+  if (projectCoverage || (!planning && asksServiceArea && !exact && !type && !room && !table &&
       !furnitureWords.test(query) && !/งบ|budget|บาท|฿/.test(query))) {
-    return reply(t("We take built-in projects in Khon Kaen province. Tell us your district and the room you want to work on.",
-      "เรารับงานบิวท์อินในจังหวัดขอนแก่น แจ้งอำเภอและห้องที่ต้องการทำได้เลย"), [builtInLink, contactLink], projectContext);
+    return reply(t("We design and install built-ins in northern and northeastern Thailand (Isan). Which district and province is your project in, and which room do you have in mind?",
+      "เรารับออกแบบและติดตั้งบิวท์อินในภาคเหนือและภาคอีสาน แจ้งอำเภอ จังหวัด และห้องที่ต้องการทำได้เลย"), [builtInLink, contactLink], projectContext);
   }
   const browsing = findBuiltInDesigns({lang, query, context, studyIds, builtInPhotos});
   if (browsing?.links) return browsing;

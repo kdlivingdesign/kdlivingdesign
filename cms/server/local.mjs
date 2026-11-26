@@ -96,13 +96,17 @@ export function localBucket(root) {
   };
 }
 
-export function getRuntime() {
-  // Serverless instances cannot share the local SQLite database or media directory.
+// Serverless instances cannot share the local SQLite database or media directory.
+export function usesBundledCatalog() {
   const { VERCEL, VERCEL_ENV, AWS_LAMBDA_FUNCTION_NAME, LAMBDA_TASK_ROOT } = process.env;
-  if (VERCEL_ENV !== "development" && (
+  return VERCEL_ENV !== "development" && (
     VERCEL === "1" || VERCEL_ENV === "production" || VERCEL_ENV === "preview" ||
-    (AWS_LAMBDA_FUNCTION_NAME && LAMBDA_TASK_ROOT)
-  )) return null;
+    Boolean(AWS_LAMBDA_FUNCTION_NAME && LAMBDA_TASK_ROOT)
+  );
+}
+
+export function getRuntime() {
+  if (usesBundledCatalog()) return null;
   if (globalThis.__kdCmsRuntime) return globalThis.__kdCmsRuntime;
   const root = process.env.CMS_DATA_DIR || path.join(process.cwd(), ".cms-data");
   mkdirSync(root, { recursive: true, mode: 0o700 });

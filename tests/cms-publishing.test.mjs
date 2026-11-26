@@ -66,7 +66,18 @@ test("published empty sections remain empty; recoverable images survive cleanup"
   const section = await readSection(env, "slides");
   section.items[0].data = { ...section.items[0].data, image: url };
   const saved = await saveSection(env, "slides", section, user);
+  const imageUrl = "https://example.test" + url;
+  const image = await mediaResponse(env, url, new Request(imageUrl));
+  const tag = image.headers.get("etag");
+  assert.ok(tag);
+  assert.equal(image.headers.get("cache-control"), "public, no-cache");
+  const conditional = new Request(imageUrl, { headers: { "If-None-Match": '"previous", W/' + tag } });
+  const validated = await mediaResponse({ ...env, BUCKET: { get: () => assert.fail("Unneeded media read") } }, url, conditional);
+  assert.equal(validated.status, 304);
+  assert.equal(validated.body, null);
+  assert.equal(validated.headers.get("etag"), tag);
   await saveSection(env, "slides", { revision: saved.revision, items: [] }, user);
+  await assert.rejects(mediaResponse(env, url, conditional), status(401));
   assert.equal((await readSection(env, "slides")).items.length, 0);
   await assert.rejects(cleanupUpload(env, user, url), status(409));
   await assert.rejects(mediaResponse(env, url, new Request("https://example.test" + url)), status(401));

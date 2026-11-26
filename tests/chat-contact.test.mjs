@@ -54,7 +54,7 @@ test("chat distinguishes headquarters, inventory and the contact pin in both lan
   }
 });
 
-test("online sales and planned regional delivery preserve the model and selected variant", () => {
+test("online sales and regional delivery preserve the model and selected variant", () => {
   const productId = "combination-coffee-table";
   for (const [lang, buy, shipping] of [
     ["th", "สั่งซื้อรุ่นนี้ผ่านเพจได้ไหม", "ส่งของไปเชียงใหม่ไหม"],
@@ -69,7 +69,7 @@ test("online sales and planned regional delivery preserve the model and selected
     assert.match(sales.text, /Facebook/);
     assert.doesNotMatch(sales.text, /\bLINE\b/);
     assert.ok(sales.links.some(link => link.href === facebookPageUrl));
-    assert.match(delivery.text, lang === "th" ? /แผน.*ภาคเหนือ.*อีสาน/ : /plan.*Northern and Northeastern Thailand/);
+    assert.match(delivery.text, lang === "th" ? /จัดส่ง.*ภาคเหนือ.*อีสาน.*ยืนยันพื้นที่จัดส่งและค่าจัดส่ง/ : /ship.*northern and northeastern Thailand.*confirm delivery availability and the fee/);
     for (const result of [sales, delivery]) {
       const target = result.links.find(link => link.draft);
       const params = new URL(target.href, "https://example.test").searchParams;
@@ -79,14 +79,20 @@ test("online sales and planned regional delivery preserve the model and selected
   }
 });
 
-test("built-in service coverage is separate from planned furniture distribution", () => {
-  for (const [lang, fitting, delivery] of [
-    ["th", "รับติดตั้งบิวท์อินในภาคเหนือไหม", "ส่งอุดรธานีไหม"],
-    ["en", "Do you install built-ins in Northern Thailand?", "Do you serve the Northeast?"],
+test("regional service questions describe built-in design and installation; shipping checks the destination", () => {
+  for (const [lang, fitting, shipping] of [
+    ["th", ["รับติดตั้งบิวท์อินในภาคเหนือไหม", "พื้นที่ให้บริการครอบคลุมจังหวัดไหนบ้าง", "มีบริการบิวท์อินที่อุดรธานีไหม", "รับงานบิวท์อินที่ไหนบ้าง"], "ส่งอุดรธานีไหม"],
+    ["en", ["Do you install built-ins in Northern Thailand?", "Do you serve the Northeast?", "Where do you offer custom built-in services?", "Can you do built-ins in Chiang Mai?"], "Do you ship to Udon Thani?"],
   ]) {
-    const work = answerQuestion({lang, text: fitting});
-    assert.match(work.text, lang === "th" ? /บิวท์อินในจังหวัดขอนแก่น/ : /built-in projects in Khon Kaen province/);
-    const furniture = answerQuestion({lang, text: delivery});
-    assert.match(furniture.text, lang === "th" ? /แผน.*ส่ง/ : /plan to deliver/);
+    for (const text of fitting) {
+      const work = answerQuestion({lang, text});
+      assert.match(work.text, lang === "th" ? /ออกแบบและติดตั้งบิวท์อิน.*ภาคเหนือ.*ภาคอีสาน/ : /design and install built-ins.*northern and northeastern Thailand \(Isan\)/);
+      assert.doesNotMatch(work.text, /จัดส่ง|ขอนแก่น|delivery|Khon Kaen/);
+      assert.equal(work.context.topic, "built-in");
+    }
+    const furniture = answerQuestion({lang, text: shipping});
+    assert.match(furniture.text, lang === "th" ? /จากขอนแก่น.*ภาคเหนือ.*ภาคอีสาน/ : /from Khon Kaen.*northern and northeastern Thailand/);
+    assert.match(furniture.text, lang === "th" ? /ยืนยันพื้นที่จัดส่งและค่าจัดส่ง/ : /confirm delivery availability and the fee/);
+    assert.ok(furniture.links.some(link => link.href.includes("topic=delivery")));
   }
 });

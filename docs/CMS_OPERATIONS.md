@@ -20,6 +20,14 @@ Vercel serves the storefront from the catalog, slides, page copy and contact set
 
 Sites uses a Worker built from the Next.js routes, with the `DB` D1 binding and `BUCKET` R2 binding. The deployment archive includes schema migrations from `drizzle/`. Run `npm test`, `npm run build` and `npm run build:site` before packaging. Preserve the private access policy until the owner approves public launch.
 
+## Storefront caching
+
+On Vercel, the home, about, delivery, contact and room ideas pages are built once per deployment in each language. Product and collection pages handle their query parameters at request time. A persistent CMS host checks each collection revision before reusing its public records, so publishing or restoring a record takes effect on the next storefront request.
+
+Bundled images and icons at stable URLs stay fresh in the browser for one hour. Use a new filename when a replacement must appear immediately. Fonts and framework files have content-based filenames and can be reused across visits until their contents change.
+
+Browsers revalidate published CMS uploads with an ETag before reuse. If a photo is unchanged, the server returns HTTP 304 without reading or transferring its image file. Staged uploads and staff API responses use private, no-store caching.
+
 ## Provider readings
 
 Usage measures the active CMS database and uploaded image storage. Vercel accepts a dated manual reading. Optional server-only credentials enable additional readings:

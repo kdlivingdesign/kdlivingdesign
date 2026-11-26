@@ -65,3 +65,17 @@ test("chat follows the published catalog after price changes and removal", () =>
   const removed = answerTurn("en", entry, { products: [], contacts: [] }).reply;
   assert.deepEqual(removed.cards, []);
 });
+
+test("service coverage includes the North and Isan while the stock hub keeps its physical address", () => {
+  for (const [lang, areas, stock] of [
+    ["th", ["ภาคเหนือ", "ภาคอีสาน"], "ขอนแก่น"],
+    ["en", ["Northern Thailand", "Northeastern Thailand (Isan)"], "Khon Kaen"],
+  ]) {
+    const graph = websiteStructuredData(lang, defaultChannels)["@graph"];
+    const organization = graph.find(node => node["@type"] === "Organization");
+    const service = graph.find(node => node["@type"] === "Service");
+    assert.deepEqual(service.areaServed.map(area => area.name), areas);
+    assert.deepEqual(organization.areaServed, service.areaServed);
+    assert.equal(organization.location[0].address.addressRegion, stock);
+  }
+});

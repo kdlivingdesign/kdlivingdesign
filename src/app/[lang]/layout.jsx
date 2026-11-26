@@ -3,7 +3,6 @@ import Document, { baseMetadata } from "@/components/Document";
 import { languages } from "@/lib/site";
 import LegacyLocaleRedirect from "@/components/LegacyLocaleRedirect";
 
-export const dynamic = "force-dynamic";
 export const metadata = baseMetadata;
 export const viewport = { themeColor: "#fffcf5" };
 export const dynamicParams = false;

@@ -191,3 +191,21 @@ test("handoff stays out of the URL, is scoped to the destination and consumed on
     else delete globalThis.sessionStorage;
   }
 });
+
+test("regional project locations retain the supplied district and province without assuming Khon Kaen", () => {
+  for (const [lang, text, place] of [
+    ["en", "I need a wardrobe in Mueang Chiang Mai", "Mueang Chiang Mai"],
+    ["th", "ทำตู้ครัวที่อำเภอเมือง จ.เชียงใหม่", "เมือง จ.เชียงใหม่"],
+    ["en", "I need a wardrobe in Mueang Udon Thani", "Mueang Udon Thani"],
+    ["th", "ทำตู้ครัวที่อำเภอเมืองอุดรธานี", "เมืองอุดรธานี"],
+  ]) {
+    const result = ask(lang, text);
+    assert.equal(result.context.brief.district, place);
+    assert.equal(result.links.find(link => link.brief).brief.district, place);
+  }
+  const start = ask("en", "I need a wardrobe");
+  assert.match(start.text, /Which district and province/);
+  const ambiguous = ask("en", "Mueang", start);
+  assert.equal(ambiguous.context.brief.district, undefined);
+  assert.equal(ask("en", "Hang Dong, Chiang Mai", ambiguous).context.brief.district, "Hang Dong, Chiang Mai");
+});

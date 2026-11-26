@@ -67,16 +67,26 @@ export async function mediaResponse(env, url, request) {
     )
       reject("Image not found.", 404);
   }
-  const file = await env.BUCKET.get(url.slice(11));
-  if (!file) reject("Image not found.", 404);
-  return new Response(file.body, {
-    headers: {
-      "Content-Type": info.mime,
-      "Content-Length": String(info.size),
-      "X-Content-Type-Options": "nosniff",
-      "Cache-Control": active ? "public, max-age=86400" : "private, no-store",
-    },
+  const key = url.slice(11);
+  const headers = new Headers({
+    "X-Content-Type-Options": "nosniff",
+    "Cache-Control": active ? "public, no-cache" : "private, no-store",
   });
+  if (active) {
+    // Uploads get a unique key. Check publication on each reuse, even for a matching tag.
+    const tag = '"' + key + '"';
+    headers.set("ETag", tag);
+    const validators = request.headers.get("If-None-Match");
+    if (validators && ["GET", "HEAD"].includes(request.method) &&
+        validators.split(",").some(value => value.trim() === "*" || value.trim().replace(/^W\//, "") === tag)) {
+      return new Response(null, { status: 304, headers });
+    }
+  }
+  const file = await env.BUCKET.get(key);
+  if (!file) reject("Image not found.", 404);
+  headers.set("Content-Type", info.mime);
+  headers.set("Content-Length", String(info.size));
+  return new Response(file.body, { headers });
 }
 export async function cleanupUpload(env, user, url) {
   if (!/^\/cms-media\/[a-f0-9-]+\.(?:webp|jpg|png|gif)$/.test(url)) reject("Invalid media address.");

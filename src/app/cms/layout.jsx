@@ -4,7 +4,7 @@ import "../../features/cms/admin/workspace.css";
 export const metadata = {
   title: "Content studio · KD Home Design",
   robots: { index: false, follow: false, nocache: true },
-  icons: { icon: "/assets/kd-monogram.png" },
+  icons: { icon: "/assets/kd-monogram-144.png" },
 };
 
 export default function CmsLayout({ children }) {

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/StorefrontLink";
 import Icon from "../../components/Icon";
 import { asset, href, tr } from "../../lib/site";
 import HeroSlides from "./HeroSlides";
@@ -45,7 +45,7 @@ export default function Home({ lang,copy,products,slides,channels }) {
       </Link>
       <div className="showroom-copy">
         <h2 id="home-showroom-title">{lang === "th" ? "ห้องตัวอย่างในโชว์รูม" : <>Rooms in our <em>showroom</em></>}</h2>
-        <p className="lead">{t("See how sofas, TV walls and cabinets fit together. For built-ins in Khon Kaen province, send us a room photo and rough measurements.","ดูตัวอย่างการจัดวางโซฟา ผนังทีวี และตู้ ถ้าสนใจทำบิวท์อินในจังหวัดขอนแก่น ส่งรูปห้องและขนาดคร่าว ๆ มาคุยได้")}</p>
+        <p className="lead">{t("See how sofas, TV walls and cabinets fit together. For built-ins in northern Thailand and Isan, send us a room photo and rough measurements.","ดูตัวอย่างการจัดวางโซฟา ผนังทีวี และตู้ ถ้าสนใจทำบิวท์อินในภาคเหนือหรือภาคอีสาน ส่งรูปห้องและขนาดคร่าว ๆ มาคุยได้")}</p>
         <div className="showroom-actions">
           <Link className="button outline" href={href(lang,"projects")}><Icon name="projects" size={17}/><span>{t("View room photos","ดูรูปห้องตัวอย่าง")}</span></Link>
           <Link className="text-link" href={href(lang,"contact",{topic:"visit"})+"#consultation"}>{t("Arrange a visit","นัดชมโชว์รูม")}</Link>
@@ -88,11 +88,11 @@ export default function Home({ lang,copy,products,slides,channels }) {
       </div>
       <div className="planning-questions">
         <details><summary>{t("Where do you deliver furniture?", "จัดส่งเฟอร์นิเจอร์ไปที่ไหนบ้าง?")}</summary>
-          <p>{t("Our stock is in Khon Kaen city. We plan to expand delivery to northern Thailand and the Northeast (Isan). We confirm delivery for each destination.", "สินค้าอยู่ในตัวเมืองขอนแก่น เรามีแผนขยายการจัดส่งไปภาคเหนือและภาคอีสาน โดยเช็กพื้นที่จัดส่งตามที่อยู่ปลายทาง")}</p>
-          <Link className="text-link" href={href(lang, "delivery")}>{t("Delivery from Khon Kaen", "การจัดส่งจากขอนแก่น")}</Link>
+          <p>{t("We deliver furniture from our stock in Khon Kaen city to northern Thailand and Isan (the Northeast). Send your postcode so we can confirm the route and delivery fee.", "เราจัดส่งเฟอร์นิเจอร์จากสต็อกในตัวเมืองขอนแก่นไปภาคเหนือและภาคอีสาน แจ้งรหัสไปรษณีย์ปลายทางเพื่อเช็กเส้นทางและค่าจัดส่งได้")}</p>
+          <Link className="text-link" href={href(lang, "delivery")}>{t("Delivery to the North and Isan", "การจัดส่งไปภาคเหนือและภาคอีสาน")}</Link>
         </details>
         <details><summary>{t("Where do you take on built-in projects?", "รับทำบิวท์อินที่ไหนบ้าง?")}</summary>
-          <p>{t("We take on built-in projects in Khon Kaen province. Send us your district and room measurements.", "เรารับทำบิวท์อินในจังหวัดขอนแก่น แจ้งอำเภอและขนาดห้องเพื่อปรึกษางานได้")}</p>
+          <p>{t("We take on built-in projects in northern Thailand and Isan. Send us your district, province and room measurements.", "เรารับทำบิวท์อินในภาคเหนือและภาคอีสาน แจ้งอำเภอ จังหวัด และขนาดห้องเพื่อปรึกษางานได้")}</p>
         </details>
         <details><summary>{t("How do I check a price?", "เช็กราคาสินค้าได้อย่างไร?")}</summary>
           <p>{hasEmailEnquiry

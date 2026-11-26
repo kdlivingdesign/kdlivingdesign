@@ -56,7 +56,7 @@ function PageLoading({ message }) {
     <div className={styles.stage} data-page-loading="" aria-hidden="true">
       <div className={styles.identity}>
         <div className={styles.mark} aria-hidden="true">
-          <img src={asset("kd-monogram.png")} width="72" height="72" alt="" />
+          <img src={asset("kd-monogram-144.png")} srcSet={asset("kd-monogram-144.png") + " 2x, " + asset("kd-monogram-216.webp") + " 3x"} width="72" height="72" alt="" />
         </div>
         <div className={styles.brand} lang="en">
           <strong>KD Home</strong>

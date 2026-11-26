@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/StorefrontLink";
 import { useEffect, useRef, useState } from "react";
 import Icon from "../../components/Icon";
 import { PhotoViewport, PhotoZoomButton } from "../../components/PhotoZoom";
@@ -131,10 +131,10 @@ export default function Projects({ lang, studies, copy }) {
       </section>
       <section className="archive-film">
         <div>
-          <h2>{lang === "th" ? "งานบิวท์อินในจังหวัดขอนแก่น" : <>Custom built-ins in <em>Khon Kaen</em></>}</h2>
+          <h2>{lang === "th" ? "งานบิวท์อินในภาคเหนือและภาคอีสาน" : <>Custom built-ins in <em>northern Thailand and Isan</em></>}</h2>
           <p className="lead">{t(
-            "See TV walls, shelving and hidden lighting in the showroom video. For a project in Khon Kaen province, send your district, a room photo and the width of your wall to discuss a quote.",
-            "ในวิดีโอมีตัวอย่างผนังทีวี ชั้นวาง และไฟซ่อน หากสนใจทำบิวท์อินในจังหวัดขอนแก่น แจ้งอำเภอ พร้อมส่งรูปห้องและความกว้างของผนังเพื่อสอบถามราคา"
+            "See TV walls, shelving and hidden lighting in the showroom video. For a quote, send your district and province, a room photo and the width of your wall.",
+            "ในวิดีโอมีตัวอย่างผนังทีวี ชั้นวาง และไฟซ่อน หากต้องการสอบถามราคา แจ้งอำเภอและจังหวัด พร้อมส่งรูปห้องและความกว้างของผนัง"
           )}</p>
           <Link href={href(lang, "contact", { topic: "built-in" }) + "#consultation"}>
             <Icon name="message" size={16} />{t("Discuss built-ins", "ปรึกษางานบิวท์อิน")}

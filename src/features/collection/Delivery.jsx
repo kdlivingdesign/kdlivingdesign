@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/StorefrontLink";
 
 import { productImageProps } from "../../lib/productImages";
 import { href, tr } from "../../lib/site";
@@ -37,8 +37,8 @@ export default function Delivery({ lang,copy,products }) {
       </section>
       <section>
         <h2>{t("Where do you offer custom built-ins?", "รับงานบิวท์อินที่ไหน?")}</h2>
-        <p>{t("We take on custom built-in projects in Khon Kaen province. Send the district, room measurements and a photo to discuss your project.",
-          "งานบิวท์อินรับในจังหวัดขอนแก่น ส่งชื่ออำเภอ ขนาดพื้นที่ และรูปห้องมาปรึกษาได้")}</p>
+        <p>{t("We take on custom built-in projects in northern Thailand and Isan. Send your district and province, room measurements and a photo to discuss your project.",
+          "เรารับทำบิวท์อินในภาคเหนือและภาคอีสาน แจ้งอำเภอและจังหวัด พร้อมส่งขนาดพื้นที่และรูปห้องมาปรึกษาได้")}</p>
         <Link className="text-link" href={href(lang, "projects", { study: "builtin" })}>{t("See built-in examples", "ดูตัวอย่างงานบิวท์อิน")}</Link>
       </section>
     </div>

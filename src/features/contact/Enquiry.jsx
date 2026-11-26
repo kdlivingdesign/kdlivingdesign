@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/StorefrontLink";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import Icon from "../../components/Icon";
 import { listenForEnquiry } from "../chat/handoff";
@@ -23,7 +23,7 @@ const topics = [
 ];
 const generalTopic = { id: "general", label: ["Another question", "เรื่องอื่น ๆ"], message: ["I have a question.", "ขอสอบถามข้อมูล"] };
 
-const districtField = { name: "district", label: ["District", "อำเภอ"], example: ["Mueang Khon Kaen", "เช่น เมืองขอนแก่น"] };
+const districtField = { name: "district", label: ["District and province", "อำเภอและจังหวัด"], example: ["Mueang Chiang Mai, Chiang Mai", "เช่น อำเภอเมืองเชียงใหม่ จังหวัดเชียงใหม่"] };
 const projectFields = [
   { name: "room", label: ["Room or project", "ห้องหรืองานที่ต้องการทำ"], example: ["Kitchen cabinets", "เช่น ตู้ครัว"] },
   districtField,
@@ -34,7 +34,7 @@ const projectFields = [
 const deliveryFields = [
   { name: "model", label: ["Product or model", "สินค้าหรือรุ่น"], example: ["Product name or code", "ชื่อสินค้าหรือรหัสรุ่น"] },
   districtField,
-  { name: "postcode", label: ["Postcode", "รหัสไปรษณีย์"], example: ["e.g. 40000", "เช่น 40000"] },
+  { name: "postcode", label: ["Postcode", "รหัสไปรษณีย์"], example: ["e.g. 50000", "เช่น 50000"] },
 ];
 
 async function copySelectedText(node, lang, success) {
@@ -274,7 +274,7 @@ function EnquiryDesk({ lang, product, sku, variantLabel, selection, projectLink,
               }} />
           </label>)}
         </div>
-        {selectedTopic === "built-in" && <p>{t("We take on built-in projects in Khon Kaen province.", "รับงานบิวท์อินในจังหวัดขอนแก่น")}</p>}
+        {selectedTopic === "built-in" && <p>{t("We take on built-in projects in northern Thailand and Isan.", "รับงานบิวท์อินในภาคเหนือและภาคอีสาน")}</p>}
       </fieldset>}
       <label className="enquiry-field" htmlFor="enquiry-details">{t("Your message", "ข้อความของคุณ")}</label>
       <textarea ref={detailsRef} id="enquiry-details" name="details" maxLength={750} rows={4}

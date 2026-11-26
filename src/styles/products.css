@@ -13,7 +13,7 @@
 .edit-catalog {padding:0.625rem 0.875rem;border:1px solid #b69b6c;border-radius:var(--radius-small);width:max-content;background:#fffcf5;color:#493b27;font-size:var(--font-size-body);}
 .edit-catalog:hover,.edit-swatch:hover {background:#f3e7cc;}
 .edit-dining {padding:0.3125rem;border:1px solid #c1a573;background:#fffaf0;}
-.edit-dining img {display:block;width:100%;height:clamp(11.875rem,18vw,18.125rem);object-fit:contain;}
+.edit-dining img {display:block;width:100%;height:clamp(11.875rem,18vw,18.125rem);object-fit:cover;object-position:50% 14%;}
 .edit-dining>span {font:500 var(--font-size-body)/1.4 var(--sans);padding:0.375rem 0.5625rem;color:#45361f;}
 .edit-wood {width:min(100%,13.4375rem);justify-self:center;text-align:center;display:grid;justify-items:center;gap:0.6875rem;}
 .wood-image {display:block;width:85%;aspect-ratio:1.04;position:relative;border:1px solid #b99a63;border-radius:50% 50% 0.25rem 0.25rem;padding:0.3125rem;background:#fff9ed;}

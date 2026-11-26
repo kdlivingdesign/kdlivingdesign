@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/StorefrontLink";
 import Icon from "../../components/Icon";
 import { rooms } from "../../lib/products";
 import { productImageProps } from "../../lib/productImages";
@@ -41,13 +41,13 @@ export default function Collection({ lang, roomKey, products, copy }) {
         </div>
         {diningTable && <><Link className="edit-dining" href={href(lang, "product", { id: diningTable.id })}
           aria-label={t("Dining table — view " + diningTable.name, "โต๊ะอาหาร — ดู " + diningTable.name)}>
-          <img {...productImageProps(diningTable, 0, "(max-width: 600px) calc(100vw - 2.75rem), (max-width: 760px) 48vw, 39vw")}
+          <img {...productImageProps(diningTable, 0, "(max-width: 600px) 2.25rem, (max-width: 760px) 48vw, 39vw")}
             alt="" width={648} height={577} />
           <span><Icon name="dining" size={17} /> {t("Dining table", "โต๊ะอาหาร")}</span>
         </Link>
         <Link className="edit-wood" href={href(lang, "product", { id: diningTable.id, view: 2 })}
           aria-label={t("Walnut pattern — view tabletop photo", "ลายไม้วอลนัท — ดูภาพหน้าโต๊ะ")}>
-          <span className="wood-image"><img {...productImageProps(diningTable, Math.min(1,diningTable.gallery.length-1), "(max-width: 760px) 1.5rem, 11.5rem")}
+          <span className="wood-image"><img {...productImageProps(diningTable, Math.min(1,diningTable.gallery.length-1), "(max-width: 600px) 2rem, (max-width: 760px) 1.25rem, 11.5rem")}
             alt="" width={230} height={178} /></span>
           <span className="edit-swatch"><Icon name="wood" size={17} /> {t("Walnut pattern", "ลายไม้วอลนัท")}</span>
         </Link>

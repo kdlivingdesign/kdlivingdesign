@@ -47,7 +47,7 @@ function kindCheck(kind) {
 // section has a revision row, so removing its last item cannot reseed it.
 export async function readSection(env, kind) {
   kindCheck(kind);
-  const bundled = () => ({ revision: 0, items: seeds[kind].map((row) => ({ ...row, version: 0 })) });
+  const bundled = () => ({ revision: 0, items: structuredClone(seeds[kind]).map((row) => ({ ...row, version: 0 })) });
   if (env === null) return bundled();
   const result = await env.DB.batch([
     env.DB.prepare("SELECT revision FROM cms_sections WHERE kind=?").bind(kind),
@@ -61,6 +61,54 @@ export async function readSection(env, kind) {
     items: result[1].results.map((row) => ({ ...row, data: JSON.parse(row.data) })),
   };
 }
+// Store only the public projection. Admin reads retain their independent, editable results.
+const bundledItems = new Map();
+const databaseItems = new WeakMap();
+
+function freezePublicData(value) {
+  if (value && typeof value === "object" && !Object.isFrozen(value)) {
+    for (const child of Object.values(value)) freezePublicData(child);
+    Object.freeze(value);
+  }
+  return value;
+}
+
+function publicItems(rows) {
+  return freezePublicData(rows.map(({ id, data }) => ({ ...data, id })));
+}
+
+function bundledPublicItems(kind) {
+  if (!bundledItems.has(kind)) bundledItems.set(kind, publicItems(structuredClone(seeds[kind])));
+  return bundledItems.get(kind);
+}
+
+export async function readPublishedItems(env, kind) {
+  kindCheck(kind);
+  if (env === null) return bundledPublicItems(kind);
+
+  const db = env.DB;
+  const revision = await db.prepare("SELECT revision FROM cms_sections WHERE kind=?").bind(kind).first("revision");
+  if (revision === null) return bundledPublicItems(kind);
+
+  let sections = databaseItems.get(db);
+  if (!sections) {
+    sections = new Map();
+    databaseItems.set(db, sections);
+  }
+  const cached = sections.get(kind);
+  if (cached?.revision === revision) return cached.items;
+
+  // A publish can land after the check. The atomic read supplies the revision
+  // belonging to these rows. Concurrent requests can finish out of order.
+  const section = await readSection(env, kind);
+  const latest = sections.get(kind);
+  if (latest && latest !== cached && latest.revision >= section.revision) return latest.items;
+
+  const items = publicItems(section.items);
+  sections.set(kind, { revision: section.revision, items });
+  return items;
+}
+
 function mediaLinks(value, urls = new Set()) {
   if (typeof value === "string" && value.startsWith("/cms-media/")) urls.add(value);
   else if (value && typeof value === "object")

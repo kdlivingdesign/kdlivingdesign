@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/StorefrontLink";
 import { useRef, useState } from "react";
 import { asset, href, tr } from "../../lib/site";
 import Icon from "../../components/Icon";
@@ -64,12 +64,12 @@ export default function MaterialStudy({ lang,copy }) {
   return <section className="folio">
     <div className="folio-copy">
       <h1>{copy.title[lang]}</h1>
+      <p className="lead">{copy.intro[lang]}</p>
       <div className="folio-actions">
         <Link href={href(lang, "products")} className="button folio-cta"><Icon name="grid" size={16}/><span>{t("Browse furniture","ดูเฟอร์นิเจอร์")}</span></Link>
         <Link href={href(lang, "contact", { topic: "built-in" }) + "#consultation"} className="button outline folio-cta"><Icon name="message" size={16}/><span>{t("Discuss built-ins","ปรึกษางานบิวท์อิน")}</span></Link>
       </div>
     </div>
-    <p className="lead folio-intro">{copy.intro[lang]}</p>
     <figure className="folio-image">
       <div id="finish-view" aria-busy={Boolean(pending)}>
         {(pending ? [...frames, pending] : frames).map(frame => {

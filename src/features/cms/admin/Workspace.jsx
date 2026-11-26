@@ -113,7 +113,7 @@ export default function Workspace({ section }) {
             </button>
           )}
           <a className="cms-brand" href="/cms/">
-            <img src="/assets/kd-monogram.png" width="39" height="39" alt="" />
+            <img src="/assets/kd-monogram-144.png" width="39" height="39" alt="" />
             <span>KD Home Design</span>
           </a>
           <span className="cms-top-separator" aria-hidden="true" />

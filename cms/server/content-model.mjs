@@ -58,7 +58,7 @@ export const seeds = {
   pages: [
     page(
       "home",
-      bi("Furniture & built-ins in Khon Kaen", "เฟอร์นิเจอร์และบิวท์อิน ขอนแก่น"),
+      bi("Furniture & built-ins for Northern Thailand and Isan", "เฟอร์นิเจอร์และบิวท์อินสำหรับภาคเหนือและอีสาน"),
       bi(
         "Our furniture stock is in Khon Kaen city. To check delivery to northern Thailand or Isan, send the model and your postcode on LINE or Facebook.",
         "สินค้าอยู่ในตัวเมืองขอนแก่น หากต้องการจัดส่งไปภาคเหนือหรือภาคอีสาน แจ้งรุ่นและรหัสไปรษณีย์ทาง LINE หรือ Facebook เพื่อเช็กพื้นที่จัดส่ง",
@@ -68,8 +68,8 @@ export const seeds = {
       "about",
       bi("About KD Home Design", "เกี่ยวกับ KD Home Design"),
       bi(
-        "We sell furniture through this website and our Facebook page. Our head office is in Bangkok. Khon Kaen city is our stock and distribution hub, with plans to expand delivery to northern and northeastern Thailand.",
-        "เราขายเฟอร์นิเจอร์ผ่านเว็บไซต์และเพจ Facebook สำนักงานใหญ่อยู่ที่กรุงเทพฯ ส่วนสินค้าอยู่ในตัวเมืองขอนแก่น เราใช้ขอนแก่นเป็นศูนย์กระจายสินค้าและมีแผนขยายการจัดส่งไปภาคเหนือและภาคอีสาน",
+        "We sell furniture through this website and our Facebook page. Our head office is in Bangkok. We serve Northern Thailand and Isan from our stock and distribution hub in Khon Kaen city.",
+        "เราขายเฟอร์นิเจอร์ผ่านเว็บไซต์และเพจ Facebook สำนักงานใหญ่อยู่ที่กรุงเทพฯ ส่วนสินค้าอยู่ในตัวเมืองขอนแก่น ขอนแก่นเป็นศูนย์กระจายสินค้าของเราสำหรับภาคเหนือและอีสาน",
       ),
     ),
     page("products", bi("Furniture", "เฟอร์นิเจอร์"), bi("", "")),

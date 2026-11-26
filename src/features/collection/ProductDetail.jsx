@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/StorefrontLink";
 import Icon from "../../components/Icon";
 import { PhotoViewport, PhotoZoomButton } from "../../components/PhotoZoom";
 import { setQuery, useInteractionReady, useQuery } from "../../components/QueryState";
@@ -203,7 +203,7 @@ export default function ProductDetail({ lang, product, products, channels, initi
               <Icon name="facebook" size={17} /><span>{t("Facebook page", "เพจ Facebook")}</span>
             </a>}
             <Link className="text-link delivery-detail-link" href={href(lang, "delivery")}>
-              {t("Delivery from Khon Kaen to your area", "สอบถามการจัดส่งจากขอนแก่นไปพื้นที่ของคุณ")}
+              {t("Check delivery to the North and Isan", "เช็กการจัดส่งไปภาคเหนือและภาคอีสาน")}
             </Link>
           </div>
         </div>

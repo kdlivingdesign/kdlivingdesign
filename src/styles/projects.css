@@ -37,7 +37,7 @@
 .archive-main {
   display:block;position:relative;width:100%;padding:0;border:0;background:var(--silk);cursor:zoom-in;overflow:hidden;
 }
-.archive-main > img {display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;}
+.archive-main > img {display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;}
 .archive-head p {margin-top:var(--space-xs);font:400 var(--font-size-body)/1.5 var(--sans);letter-spacing:normal;text-transform:none;}
 .print-expand,.dialog-close {
   display:grid;place-items:center;border-radius:50%;width:2.375rem;height:2.375rem;background:#fffaf0eb;color:#594a33;

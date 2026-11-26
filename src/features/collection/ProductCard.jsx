@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/StorefrontLink";
 import { productImageProps } from "../../lib/productImages";
 import { getStartingVariant, packPriceLabel, widthInCentimetres } from "../../lib/products";
 import { href, money, tr } from "../../lib/site";

@@ -19,7 +19,6 @@
 .product-ref { display: inline-flex; align-items: center; gap: var(--space-md); padding: 0.875rem 0; margin-top: 1.25rem; border-block: 1px solid var(--line); }
 .product-ref:hover strong { text-decoration: underline; text-underline-offset: 0.1875rem; }
 .product-ref img { width: 5rem; height: 4.375rem; object-fit: cover; }
-.product-ref:not(.design-ref) img { object-fit: contain; }
 .product-ref > span { display: grid; gap: 0.25rem; }
 .product-ref strong { font-family: var(--serif); font-size: var(--font-size-card); line-height: 1.12; font-weight: 500; }
 .product-ref small,.product-ref > span > span { color: var(--muted); font-size: var(--font-size-body); }

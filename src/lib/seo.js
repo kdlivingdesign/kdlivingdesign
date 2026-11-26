@@ -24,13 +24,17 @@ export function languageAlternates(page, params) {
 export const businessName = "KD Home Design";
 const businessId = absoluteUrl("/#business");
 
-const builtInServiceArea = {
-  "@type": "AdministrativeArea", name: "ขอนแก่น", alternateName: "Khon Kaen",
-  containedInPlace: { "@type": "Country", name: "Thailand" },
-};
+const serviceRegions = [
+  { en: "Northern Thailand", th: "ภาคเหนือ" },
+  { en: "Northeastern Thailand (Isan)", th: "ภาคอีสาน" },
+];
 
 export function websiteStructuredData(lang, configuredChannels) {
   const channels = contactChannels(lang, configuredChannels);
+  const areaServed = serviceRegions.map(region => ({
+    "@type": "Place", name: region[lang], alternateName: region[lang === "th" ? "en" : "th"],
+    containedInPlace: { "@type": "Country", name: "Thailand" },
+  }));
   const phones = channels.filter(c => c.type === "phone" && c.url.startsWith("tel:"));
   const email = channels.find(c => c.type === "email" && c.url.startsWith("mailto:"))?.url.slice(7);
   const social = channels.filter(c => c.type === "facebook" && c.url.startsWith("https://")).map(c => c.url);
@@ -41,10 +45,10 @@ export function websiteStructuredData(lang, configuredChannels) {
     "@graph": [
       {
         "@type": "Organization", "@id": businessId, name: businessName,
-        legalName: showroomCompany[lang], taxID: showroomTaxId, email,
+        legalName: showroomCompany[lang], taxID: showroomTaxId, email, areaServed,
         description: social.length ? tr(lang,
-          "Furniture sales through our website and Facebook Page. Our head office is in Bangkok. Khon Kaen city is our stock and distribution hub for planned expansion to northern and northeastern Thailand.",
-          "จำหน่ายเฟอร์นิเจอร์ผ่านเว็บไซต์และเพจ Facebook สำนักงานใหญ่อยู่กรุงเทพฯ สินค้าอยู่ในตัวเมืองขอนแก่น ใช้ขอนแก่นเป็นศูนย์กลางสำหรับแผนกระจายสินค้าไปภาคเหนือและภาคอีสาน")
+          "Furniture sales through our website and Facebook Page. Our head office is in Bangkok. Our Khon Kaen city distribution hub serves Northern Thailand and Isan.",
+          "จำหน่ายเฟอร์นิเจอร์ผ่านเว็บไซต์และเพจ Facebook สำนักงานใหญ่อยู่กรุงเทพฯ สินค้าอยู่ในตัวเมืองขอนแก่น จัดส่งจากขอนแก่นไปยังภาคเหนือและอีสาน")
           : tr(lang, "Furniture from our Khon Kaen distribution hub. Head office in Bangkok.", "จำหน่ายเฟอร์นิเจอร์จากศูนย์กระจายสินค้าในขอนแก่น สำนักงานใหญ่อยู่กรุงเทพฯ"),
         address: {
           "@type": "PostalAddress", addressLocality: bangkok, addressCountry: "TH",
@@ -76,9 +80,9 @@ export function websiteStructuredData(lang, configuredChannels) {
       },
       {
         "@type": "Service", "@id": absoluteUrl("/#furniture-built-ins"),
-        name: tr(lang, "Custom built-ins in Khon Kaen province", "งานบิวท์อินในจังหวัดขอนแก่น"),
+        name: tr(lang, "Custom built-ins in Northern Thailand and Isan", "งานบิวท์อินในภาคเหนือและอีสาน"),
         serviceType: tr(lang, "Custom built-in furniture", "งานเฟอร์นิเจอร์บิวท์อิน"),
-        areaServed: builtInServiceArea, provider: { "@id": businessId }, url: absoluteUrl(href(lang, "projects", { study: "builtin" })),
+        areaServed, provider: { "@id": businessId }, url: absoluteUrl(href(lang, "projects", { study: "builtin" })),
       },
     ],
   };

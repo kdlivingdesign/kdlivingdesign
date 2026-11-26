@@ -1,7 +1,6 @@
 import Storefront from "@/components/Storefront";
 import { publishedMetadata } from "@/lib/published";
 
-export const dynamic = "force-dynamic";
 export async function generateMetadata({params}) {
   return publishedMetadata((await params).lang || "th", "contact", false);
 }

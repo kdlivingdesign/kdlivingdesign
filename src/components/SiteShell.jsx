@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/StorefrontLink";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { navigationStartEvent, normalizePathname } from "../lib/navigation";
@@ -21,7 +21,7 @@ function MainNavLink({ href, openAtTop, onNavigate, ...props }) {
 function Brand({ lang, openAtTop }) {
   return <MainNavLink className="brand" href={href(lang, "home")} openAtTop={openAtTop}
     aria-label={`KD Home Design — ${tr(lang, ...pageNames.home)}`}>
-    <img src={asset("kd-monogram.png")} width="43" height="41" alt="" />
+    <img src={asset("kd-monogram-144.png")} width="43" height="41" alt="" />
   </MainNavLink>;
 }
 
@@ -155,7 +155,7 @@ export default function SiteShell({ lang, children, channels, products, studyIds
     <Suspense fallback={null}><NavigationObserver /></Suspense>
     <Header key={path} lang={lang} route={route} active={active} openAtTop={openAtTop} />
     <main id="main" ref={main} tabIndex={-1}><PageContent path={path} lang={lang}>{children}</PageContent></main>
-    <footer className="footer"><div className="footer-brand"><Brand lang={lang} openAtTop={openAtTop}/><p>{tr(lang,"Furniture from Khon Kaen. Browse online and ask about delivery.","เฟอร์นิเจอร์จากขอนแก่น เลือกดูออนไลน์และสอบถามการจัดส่งได้")}</p></div>
+    <footer className="footer"><div className="footer-brand"><Brand lang={lang} openAtTop={openAtTop}/><p>{tr(lang,"Furniture and built-ins for Northern Thailand and Isan. Browse online and ask about delivery.","เฟอร์นิเจอร์และบิวท์อินสำหรับภาคเหนือและอีสาน เลือกดูออนไลน์และสอบถามการจัดส่งได้")}</p></div>
       <nav aria-label={tr(lang,"Footer menu","เมนูท้ายหน้า")}>
         <NavItems lang={lang} active={active} pages={["about","products","projects","delivery","contact"]} openAtTop={openAtTop} />
       </nav>

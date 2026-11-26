@@ -169,7 +169,7 @@
   line-height: 1.4;
   text-decoration: none;
 }
-.product img { width: 4rem; height: auto; aspect-ratio: 4/3; object-fit: contain; }
+.product img { width: 4rem; height: auto; aspect-ratio: 4/3; object-fit: cover; }
 .product > span { display: grid; min-width: 0; }
 .product strong { font-weight: 600; }
 .view { color: #694e28; text-decoration: underline; text-underline-offset: .15em; }

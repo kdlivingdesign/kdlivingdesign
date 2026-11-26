@@ -2,8 +2,8 @@
 export const pageSeo = {
   home: {
     seoTitle: {
-      th: "เฟอร์นิเจอร์จากขอนแก่น เช็กค่าจัดส่งภาคเหนือและอีสาน",
-      en: "Khon Kaen furniture | Check delivery to the North and Isan",
+      th: "เฟอร์นิเจอร์และงานบิวท์อินสำหรับภาคเหนือและอีสาน",
+      en: "Furniture and custom built-ins for Northern Thailand and Isan",
     },
     seoDescription: {
       th: "เลือกโซฟา โต๊ะอาหาร และเตียงจากตัวเมืองขอนแก่น ดูรุ่น ขนาด และราคาออนไลน์ อยู่ภาคเหนือหรืออีสาน แจ้งอำเภอเพื่อสอบถามค่าจัดส่งได้",
@@ -16,14 +16,14 @@ export const pageSeo = {
       en: "Our Khon Kaen furniture hub and Bangkok head office",
     },
     seoDescription: {
-      th: "KD Home Design มีสำนักงานใหญ่ที่กรุงเทพฯ สินค้าอยู่ในตัวเมืองขอนแก่น และมีแผนกระจายสินค้าจากขอนแก่นไปภาคเหนือและภาคอีสาน",
-      en: "KD Home Design has its head office in Bangkok and furniture stock in Khon Kaen city. We plan to distribute from Khon Kaen to northern and northeastern Thailand.",
+      th: "KD Home Design ให้บริการในภาคเหนือและอีสาน โดยมีศูนย์กระจายสินค้าอยู่ในตัวเมืองขอนแก่น และสำนักงานใหญ่ที่กรุงเทพฯ",
+      en: "KD Home Design serves Northern Thailand and Isan from its furniture hub in Khon Kaen city. Our head office is in Bangkok.",
     },
   },
   products: {
     seoTitle: {
-      th: "แคตตาล็อกเฟอร์นิเจอร์ QUANU ขอนแก่น พร้อมขนาดและราคา",
-      en: "QUANU furniture catalog and prices in Khon Kaen",
+      th: "เฟอร์นิเจอร์ QUANU สำหรับภาคเหนือและอีสาน พร้อมขนาดและราคา",
+      en: "QUANU furniture catalog and prices for Northern Thailand and Isan",
     },
     seoDescription: {
       th: "เทียบรุ่น วัสดุ ขนาด และราคาโซฟา เตียง โต๊ะอาหาร และตู้ QUANU ดูภาพสินค้า แล้วแจ้งรุ่นเพื่อเช็กสต็อกในตัวเมืองขอนแก่นหรือค่าจัดส่ง",
@@ -32,18 +32,18 @@ export const pageSeo = {
   },
   projects: {
     seoTitle: {
-      th: "ตัวอย่างห้องและเฟอร์นิเจอร์บิวท์อินขอนแก่น",
-      en: "Room ideas and custom built-ins in Khon Kaen",
+      th: "ตัวอย่างห้องและงานบิวท์อินสำหรับภาคเหนือและอีสาน",
+      en: "Room ideas and custom built-ins for Northern Thailand and Isan",
     },
     seoDescription: {
-      th: "ดูตัวอย่างห้องนั่งเล่น ห้องอาหาร ห้องนอน และงานบิวท์อิน เลือกรูปที่ชอบเพื่อปรึกษางานบิวท์อินสำหรับบ้านในจังหวัดขอนแก่น",
-      en: "See living rooms, dining rooms and bedrooms from the KD Home Design gallery. Choose a photo to discuss built-ins for your home in Khon Kaen province.",
+      th: "ดูตัวอย่างห้องนั่งเล่น ห้องอาหาร ห้องนอน และงานบิวท์อิน เลือกรูปที่ชอบเพื่อปรึกษางานบิวท์อินสำหรับบ้านในภาคเหนือและอีสาน",
+      en: "See living rooms, dining rooms and bedrooms from the KD Home Design gallery. Choose a photo to discuss built-ins for your home in Northern Thailand or Isan.",
     },
   },
   contact: {
     seoTitle: {
-      th: "ติดต่อสั่งเฟอร์นิเจอร์ขอนแก่นและแผนที่ชุมแพ",
-      en: "Order furniture from Khon Kaen or contact us in Chum Phae",
+      th: "ติดต่อสั่งเฟอร์นิเจอร์ในภาคเหนือและอีสาน และดูแผนที่ชุมแพ",
+      en: "Order furniture in Northern Thailand and Isan | Chum Phae contact map",
     },
     seoDescription: {
       th: "แจ้งรหัสรุ่นและอำเภอปลายทางทาง LINE หรือ Facebook เพื่อเช็กสต็อกและขอราคา ดูเบอร์โทรและแผนที่ที่อยู่ติดต่อในอำเภอชุมแพ จังหวัดขอนแก่น",

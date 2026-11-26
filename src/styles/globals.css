@@ -1,7 +1,7 @@
-@font-face{font-family:Cormorant;src:url("/assets/fonts/CormorantGaramond.woff2") format("woff2");font-style:normal;font-weight:300 700;font-display:swap}
-@font-face{font-family:Cormorant;src:url("/assets/fonts/CormorantGaramond-Italic.woff2") format("woff2");font-style:italic;font-weight:300 700;font-display:swap}
-@font-face{font-family:Anuphan;src:url("/assets/fonts/Anuphan.woff2") format("woff2");font-style:normal;font-weight:100 700;font-display:swap}
-@font-face{font-family:"Noto Serif Thai";src:url("/assets/fonts/NotoSerifThai.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Cormorant;src:url("../../public/assets/fonts/CormorantGaramond.woff2") format("woff2");font-style:normal;font-weight:300 700;font-display:swap}
+@font-face{font-family:Cormorant;src:url("../../public/assets/fonts/CormorantGaramond-Italic.woff2") format("woff2");font-style:italic;font-weight:300 700;font-display:swap}
+@font-face{font-family:Anuphan;src:url("../../public/assets/fonts/Anuphan.woff2") format("woff2");font-style:normal;font-weight:100 700;font-display:swap}
+@font-face{font-family:"Noto Serif Thai";src:url("../../public/assets/fonts/NotoSerifThai.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
 :root{--paper:#faf8f2;--linen:#f1ede3;--ink:#292b24;--muted:#626259;--gold:#80643e;--light-gold:#d6bc90;--line:#d2cbbd;--deep:#282a24;--edge:clamp(1.5rem,4.7vw,5.25rem);--serif:Cormorant,'Palatino Linotype',Georgia,serif;--thai-serif:"Noto Serif Thai",serif;--sans:Anuphan,sans-serif}
 :root {
   --font-size-body: 1rem;
@@ -78,7 +78,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:0.1875rem sol
 .section-heading .kicker{margin-bottom:0.625rem}.section-heading .text-link{margin-bottom:0.1875rem}
 .product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-xl) 1.25rem}
 .card-photo{overflow:hidden;position:relative;background:var(--linen)}
-.card-photo img{display:block;width:100%;height:100%;object-fit:contain}
+.card-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .product-card .card-photo{aspect-ratio:1.75}
 .image-open{display:grid;place-items:center;position:absolute;bottom:var(--space-sm);right:var(--space-sm);border-radius:50%;background:var(--paper);color:var(--ink);width:1.9375rem;height:1.9375rem;font:var(--font-size-body)/1 Arial}
 .card-info{display:flex;gap:var(--space-sm);align-items:flex-end;justify-content:space-between;padding:0.875rem 0 0.25rem}

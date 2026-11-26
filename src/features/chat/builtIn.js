@@ -4,13 +4,13 @@ import { builtInGalleryHref } from "./gallery.js";
 
 const prompts = {
   room: ["Which room or furniture would you like built in?", "อยากทำบิวท์อินห้องไหน หรืออยากทำตู้อะไร?"],
-  district: ["Which district is the project in?", "หน้างานอยู่อำเภอไหน?"],
+  district: ["Which district and province is the project in?", "หน้างานอยู่อำเภอและจังหวัดไหน?"],
   dimensions: ["About how wide is the wall? A rough measurement with the unit is enough.", "ผนังที่จะทำบิวท์อินกว้างประมาณกี่เมตร?"],
   budget: ["Do you have a budget in mind?", "ตั้งงบไว้ประมาณเท่าไร?"],
 };
 const fields = Object.keys(prompts);
 const labels = {
-  room: ["Project", "งานที่ต้องการทำ"], district: ["District", "อำเภอ"],
+  room: ["Project", "งานที่ต้องการทำ"], district: ["Project location", "พื้นที่หน้างาน"],
   dimensions: ["Measurements", "ขนาดพื้นที่"], budget: ["Budget", "งบประมาณ"],
 };
 const builtIn = /built[ -]?ins?|\b(?:custom(?:[ -]made)?|bespoke|made[ -]to[ -]measure)\b|บิ[ว้][วลท์ต์]*อิน|บิล[ทต์]*อิน|สั่งทำ|ทำตามขนาด|ทำ(?:ตู้|ชั้น)/i;
@@ -85,12 +85,16 @@ function readRoom(text, lang) {
 
 function readDistrict(text, lang) {
   const named = districtNames.find(({pattern}) => pattern.test(text));
-  if (named) return tr(lang, named.en, named.th);
-  if (/อำเภอเมือง(?:ขอนแก่น)?|ในเมืองขอนแก่น|^(?:ใน)?เมือง(?:ครับ|ค่ะ)?$|\b(?:mueang|muang)(?: district)?\b/i.test(text)) {
-    return tr(lang, "Mueang Khon Kaen", "เมืองขอนแก่น");
+  const thai = text.match(/(?:อำเภอ|อ[.])\s*([ก-๙]+?)(?=\s|[,?]|(?:จังหวัด|จ[.]|ครับ|ค่ะ|งบ|ขนาด|ที่|ต้องการ)|$)/);
+  if (thai && !/^(?:ไหน|ใด|อะไร|และ)$/.test(thai[1])) {
+    const province = text.match(/(?:จังหวัด|จ[.])\s*([ก-๙]+?)(?=\s|[,?]|(?:ครับ|ค่ะ|งบ|ขนาด)|$)/);
+    const district = named ? tr(lang, named.en, named.th) : thai[1];
+    if (province) return district + " จ." + province[1];
+    if (district !== "เมือง") return district;
   }
-  const other = text.match(/(?:อำเภอ|อ[.])\s*([ก-๙]+?)(?=\s|(?:ครับ|ค่ะ|งบ|ขนาด|ที่|ต้องการ)|$)/);
-  if (other && !/^(?:ไหน|ใด|อะไร)$/.test(other[1])) return other[1];
+  if (named) return tr(lang, named.en, named.th);
+  const city = text.match(/\b((?:mueang|muang) (?!(?:district|province)\b)[a-z-]+(?: (?!with\b|district\b|province\b|for\b|budget\b|is\b)[a-z-]+)?)/i);
+  if (city) return city[1];
   return "";
 }
 
@@ -131,8 +135,8 @@ export function answerBuiltIn({lang, text, context = {}, contacts = contactChann
     values.room = input.replace(/(?:นะครับ|นะคะ|ครับ|ค่ะ)$/, "").trim();
   }
   if (waiting === "district" && freeAnswer && !isBuiltInRequest(input)) {
-    const place = input.match(/^(?:(?:หน้างานอยู่|อยู่(?:ที่)?|district(?: is)?|(?:we’re|we are|i’m|i am|located) in|in)\s*)?([\p{L}\p{M}][\p{L}\p{M} .'-]{0,45})$/iu);
-    if (place && !/^(?:ขอนแก่น|khon kaen|ok|thanks?|thank you|โอเค|ขอบคุณ)(?:ครับ|ค่ะ)?$/i.test(place[1])) values.district = place[1].trim();
+    const place = input.match(/^(?:(?:หน้างานอยู่|อยู่(?:ที่)?|district(?: is)?|(?:we’re|we are|i’m|i am|located) in|in)\s*)?([\p{L}\p{M}][\p{L}\p{M} ,.'-]{0,65})$/iu);
+    if (place && !/^(?:ขอนแก่น|khon kaen|(?:อำเภอ)?เมือง|(?:mueang|muang)(?: district)?|ok|thanks?|thank you|โอเค|ขอบคุณ)(?:ครับ|ค่ะ)?$/i.test(place[1])) values.district = place[1].trim();
   }
   for (const field of fields) {
     if (values[field]) {

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/StorefrontLink";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Icon from "../../components/Icon";
 import { useLocationSuffix } from "../../components/QueryState";
@@ -229,7 +229,7 @@ function ChatSession({ lang, route, productId, variant, products, contacts, stud
       }}>
       {phase !== "idle" && <>
         <header className={styles.header}>
-          <img className={styles.mark} src={asset("kd-monogram.png")} alt="" width="44" height="44" />
+          <img className={styles.mark} src={asset("kd-monogram-144.png")} alt="" width="44" height="44" />
           <div className={styles.identity}>
             <h2 id="showroom-chat-title" lang="en">KD Home Design</h2>
             <p className={styles.subtitle}>{t("Automated chat", "แชตอัตโนมัติ")}</p>

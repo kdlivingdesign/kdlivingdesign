@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { getRuntime } from "../../cms/server/local.mjs";
-import { readSection } from "../../cms/server/content.mjs";
+import { readPublishedItems } from "../../cms/server/content.mjs";
 import { pageMetadata } from "./metadata.js";
 
 import { retain } from "../../cms/server/maintenance.mjs";
@@ -8,7 +8,7 @@ import { retain } from "../../cms/server/maintenance.mjs";
 export const published = cache(async (kind) => {
   const env = getRuntime();
   if (env !== null) await retain(env);
-  return (await readSection(env, kind)).items.map(({ id, data }) => ({ ...data, id }));
+  return readPublishedItems(env, kind);
 });
 export const pageCopy = cache(async (id) => (await published("pages")).find((page) => page.id === id));
 export async function publishedMetadata(lang, id, legacy = false) {

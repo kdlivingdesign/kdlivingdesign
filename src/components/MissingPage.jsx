@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/StorefrontLink";
 import { href, tr } from "@/lib/site";
 
 export default function MissingPage({ lang }) {

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/StorefrontLink";
 import Icon from "../../components/Icon";
 import { asset, href, tr } from "../../lib/site";
 import FilmPlayer from "./FilmPlayer";

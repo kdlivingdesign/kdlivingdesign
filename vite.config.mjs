@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import vinext from "vinext";
+import { sharedConfig } from "./next.config.mjs";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { fileURLToPath } from "node:url";
 
@@ -13,10 +14,11 @@ export default defineConfig({
       enforce: "pre",
       transform(_code, id) {
         if (id.replaceAll("\\", "/").endsWith("/cms/server/local.mjs"))
-          return 'export { getRuntime } from "./hosted.mjs";';
+          return 'export { getRuntime, usesBundledCatalog } from "./hosted.mjs";';
       },
     },
-    vinext(),
+    // Cloudflare applies bundled file headers at the static asset layer.
+    vinext({ nextConfig: sharedConfig }),
     cloudflare({
       viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] },
       config: {
