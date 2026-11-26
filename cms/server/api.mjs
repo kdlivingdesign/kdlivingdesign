@@ -2,6 +2,7 @@ import { handleIdentity, requireUser } from "./identity.mjs";
 import {
   kinds,
   readSection,
+  storageUnavailable,
   saveSection,
   contentTrash,
   trashAction,
@@ -21,6 +22,7 @@ export async function adminApi(request, env, parts) {
       request.headers.get("origin") !== new URL(request.url).origin
     )
       reject("Invalid request origin.", 403);
+    if (env === null) return storageUnavailable();
     if (parts[0] === "public-media") return await mediaResponse(env, "/cms-media/" + parts[1], request);
     const identity = await handleIdentity(request, env, parts);
     if (identity) return identity;

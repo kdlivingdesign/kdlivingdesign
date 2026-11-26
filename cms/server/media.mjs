@@ -1,4 +1,4 @@
-import { json, reject } from "./content.mjs";
+import { json, reject, storageUnavailable } from "./content.mjs";
 
 const maximum = 8 * 1024 * 1024;
 function imageFormat(b) {
@@ -43,6 +43,7 @@ export async function upload(request, env, user) {
   return json({ url }, 201);
 }
 export async function mediaResponse(env, url, request) {
+  if (env === null) return storageUnavailable();
   const info = await env.DB.prepare("SELECT mime,size,state,owner FROM cms_media WHERE url=?")
     .bind(url)
     .first();

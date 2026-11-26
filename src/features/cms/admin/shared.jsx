@@ -77,6 +77,7 @@ export async function api(path, method = "GET", body) {
   if (!response.ok || !data) {
     const error = new Error(data?.error || "The CMS could not be reached. Try again.");
     error.status = response.status;
+    error.code = data?.code;
     if (response.status === 401 && !["me", "auth/challenge", "auth/login"].includes(path))
       window.dispatchEvent(new Event("kd-cms-session-expired"));
     throw error;

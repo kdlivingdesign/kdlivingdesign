@@ -16,6 +16,8 @@ Save publishes the section in both languages. Another editor's intervening save 
 
 Local Next.js uses SQLite and a media directory inside `.cms-data/`. Set `CMS_DATA_DIR` to use another persistent location. Stop the local server before copying that directory for a consistent backup. Local data and hosted data are independent.
 
+Vercel serves the storefront from the catalog, slides, page copy and contact settings bundled with the deployment. Its functions have no persistent local filesystem. CMS editing and uploaded media require the persistent SQLite hosting described above or the Worker deployment below. The CMS reports HTTP 503 when storage is unavailable. To update the bundled storefront, redeploy the updated source.
+
 Sites uses a Worker built from the Next.js routes, with the `DB` D1 binding and `BUCKET` R2 binding. The deployment archive includes schema migrations from `drizzle/`. Run `npm test`, `npm run build` and `npm run build:site` before packaging. Preserve the private access policy until the owner approves public launch.
 
 ## Provider readings

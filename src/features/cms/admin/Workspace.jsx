@@ -19,19 +19,28 @@ export default function Workspace({ section }) {
   const [user, setUser] = useState(null);
   const [checking, setChecking] = useState(true);
   const [drawer, setDrawer] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(null);
   const t = words(lang);
+  const storageUnavailable = error?.status === 503 && error.code === "CMS_STORAGE_UNAVAILABLE";
+  const errorMessage = storageUnavailable
+    ? t(
+        "เว็บไซต์นี้แสดงแค็ตตาล็อกที่มาพร้อมกับตัวเว็บไซต์ หากต้องการแก้ไขเนื้อหา ให้เปิด CMS บนเซิร์ฟเวอร์ที่เก็บฐานข้อมูลและไฟล์อัปโหลด",
+        "This deployment serves the bundled catalog. To edit content, open the CMS on the host that stores the database and uploads.",
+      )
+    : error?.message;
   const current = sections[section] || sections.dashboard;
   const allowed = !current.restricted || user?.role === "Dev" || user?.role === "Admin";
 
   const identify = useCallback(async () => {
-    setError("");
     try {
       const result = await api("me");
+      setError(null);
       setUser(result.user);
     } catch (e) {
-      if (e.status === 401) setUser(null);
-      else setError(e.message);
+      if (e.status === 401) {
+        setError(null);
+        setUser(null);
+      } else setError(e);
     } finally {
       setChecking(false);
     }
@@ -80,7 +89,7 @@ export default function Workspace({ section }) {
       setDrawer(false);
       setUser(null);
     } catch (e) {
-      setError(e.message);
+      setError(e);
       setDrawer(false);
     }
   }
@@ -177,7 +186,12 @@ export default function Workspace({ section }) {
       ) : !user ? (
         error ? (
           <main id="cms-main" className="cms-container">
-            <Failure message={error} retry={identify} lang={lang} />
+            {storageUnavailable && (
+              <div className="cms-page-head">
+                <h1>{t("เว็บไซต์นี้แสดงเนื้อหาแบบอ่านอย่างเดียว", "This site is read-only")}</h1>
+              </div>
+            )}
+            <Failure message={errorMessage} retry={identify} lang={lang} />
           </main>
         ) : (
           <SignIn lang={lang} onLogin={setUser} />
@@ -198,7 +212,7 @@ export default function Workspace({ section }) {
               <span>{t("ดูเว็บไซต์", "View website")}</span>
             </a>
           </div>
-          <Failure message={error} retry={identify} lang={lang} />
+          <Failure message={errorMessage} retry={identify} lang={lang} />
           {!allowed ? (
             <p>
               {t("บัญชีนี้ไม่มีสิทธิ์เปิดหน้านี้", "Your account cannot access this page.")}{" "}

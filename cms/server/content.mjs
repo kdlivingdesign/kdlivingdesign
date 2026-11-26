@@ -7,6 +7,9 @@ export const json = (value, status = 200) =>
     status,
     headers: { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" },
   });
+export function storageUnavailable() {
+  return json({ error: "CMS storage is not configured for this deployment.", code: "CMS_STORAGE_UNAVAILABLE" }, 503);
+}
 export function reject(message, status = 400) {
   throw json({ error: message }, status);
 }
@@ -44,14 +47,15 @@ function kindCheck(kind) {
 // section has a revision row, so removing its last item cannot reseed it.
 export async function readSection(env, kind) {
   kindCheck(kind);
+  const bundled = () => ({ revision: 0, items: seeds[kind].map((row) => ({ ...row, version: 0 })) });
+  if (env === null) return bundled();
   const result = await env.DB.batch([
     env.DB.prepare("SELECT revision FROM cms_sections WHERE kind=?").bind(kind),
     env.DB.prepare(
       "SELECT id,data,version FROM cms_records WHERE kind=? AND deleted_at IS NULL ORDER BY position,id",
     ).bind(kind),
   ]);
-  if (!result[0].results.length)
-    return { revision: 0, items: seeds[kind].map((row) => ({ ...row, version: 0 })) };
+  if (!result[0].results.length) return bundled();
   return {
     revision: result[0].results[0].revision,
     items: result[1].results.map((row) => ({ ...row, data: JSON.parse(row.data) })),

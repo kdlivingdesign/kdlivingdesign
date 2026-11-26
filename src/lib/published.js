@@ -7,7 +7,7 @@ import { retain } from "../../cms/server/maintenance.mjs";
 
 export const published = cache(async (kind) => {
   const env = getRuntime();
-  await retain(env);
+  if (env !== null) await retain(env);
   return (await readSection(env, kind)).items.map(({ id, data }) => ({ ...data, id }));
 });
 export const pageCopy = cache(async (id) => (await published("pages")).find((page) => page.id === id));
