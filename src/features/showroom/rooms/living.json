@@ -1,0 +1,194 @@
+[
+  {
+    "id": "charcoal-chaise",
+    "label": [
+      "Charcoal chaise sectional",
+      "โซฟาเข้ามุมสีเทาเข้ม"
+    ],
+    "caption": [
+      "The long chaise extends from the right end of the sectional.",
+      "เบาะยาวด้านขวาช่วยให้เหยียดขาได้"
+    ],
+    "photoNumber": 2
+  },
+  {
+    "id": "olive-curved-sofa",
+    "label": [
+      "Olive curved sofa",
+      "โซฟาทรงโค้งสีเขียวมะกอก"
+    ],
+    "caption": [
+      "Rounded arms frame a deep green upholstered seat.",
+      "ที่วางแขนทรงโค้งรับกับเบาะผ้าสีเขียวมะกอก"
+    ],
+    "photoNumber": 6
+  },
+  {
+    "id": "cream-rounded-chaise",
+    "label": [
+      "Cream sofa with rounded chaise",
+      "โซฟาสีครีมพร้อมเบาะยาวปลายมน"
+    ],
+    "caption": [
+      "A rounded chaise extends from the left of the cream sofa.",
+      "เบาะยาวด้านซ้ายปลายมนเข้ากับรูปทรงโซฟา"
+    ],
+    "photoNumber": 1
+  },
+  {
+    "id": "green-reading-chair",
+    "label": [
+      "Green reading chair",
+      "เก้าอี้อ่านหนังสือสีเขียว"
+    ],
+    "caption": [
+      "Curved sides wrap around the seat and loose back cushion.",
+      "ด้านข้างโอบรับเบาะนั่งและหมอนพิงหลัง"
+    ],
+    "photoNumber": 7
+  },
+  {
+    "id": "paired-wood-tables",
+    "label": [
+      "Paired wood coffee tables",
+      "โต๊ะกลางไม้สองขนาด"
+    ],
+    "caption": [
+      "An oval coffee table sits beside a smaller round table.",
+      "โต๊ะกลางทรงรีวางคู่กับโต๊ะกลมขนาดเล็ก"
+    ],
+    "photoNumber": 8
+  },
+  {
+    "id": "cognac-swivel-chair",
+    "label": [
+      "Brown swivel chair",
+      "เก้าอี้หมุนสีน้ำตาล"
+    ],
+    "caption": [
+      "The stitched back curves into the seat above a black swivel base.",
+      "พนักพิงเย็บตะเข็บต่อเนื่องกับเบาะนั่งบนฐานหมุนสีดำ"
+    ],
+    "photoNumber": 9
+  },
+  {
+    "id": "coral-media-console",
+    "label": [
+      "Coral and cream TV cabinet",
+      "ตู้ทีวีสีครีมและสีคอรัล"
+    ],
+    "caption": [
+      "Two coral drawers sit below the open equipment shelf.",
+      "ลิ้นชักสีคอรัลสองช่องอยู่ใต้ชั้นวางอุปกรณ์"
+    ],
+    "photoNumber": 5
+  },
+  {
+    "id": "window-side-living",
+    "label": [
+      "Living room by the window",
+      "ห้องนั่งเล่นริมหน้าต่าง"
+    ],
+    "caption": [
+      "Soft curtains frame a seating area with low coffee tables.",
+      "ม่านโปร่งกรองแสงให้มุมนั่งเล่นที่จัดคู่กับโต๊ะกลางเตี้ย"
+    ],
+    "photoNumber": 3
+  },
+  {
+    "id": "grey-sofa-blue-cushions",
+    "label": [
+      "Grey sofa with blue cushions",
+      "โซฟาสีเทากับหมอนสีฟ้า"
+    ],
+    "caption": [
+      "Blue cushions add colour to the grey two-seat sofa.",
+      "หมอนสีฟ้าช่วยเติมสีให้โซฟาสีเทาแบบสองที่นั่ง"
+    ],
+    "photoNumber": 4
+  },
+  {
+    "id": "ochre-sofa-corner",
+    "label": [
+      "Ochre sofa corner",
+      "มุมโซฟาสีเหลืองมัสตาร์ด"
+    ],
+    "caption": [
+      "Dark cushions contrast with the warm ochre upholstery.",
+      "หมอนสีเข้มตัดกับผ้าหุ้มโซฟาสีเหลืองมัสตาร์ด"
+    ],
+    "photoNumber": 10
+  },
+  {
+    "id": "cream-leather-seating",
+    "label": [
+      "Cream leather sofa",
+      "โซฟาหนังสีครีม"
+    ],
+    "caption": [
+      "Three padded backrests meet wide, softly folded arms.",
+      "พนักพิงบุหนาสามส่วนรับกับที่วางแขนกว้าง"
+    ],
+    "photoNumber": 11
+  },
+  {
+    "id": "arched-storage-niche",
+    "label": [
+      "Arched cabinet detail",
+      "รายละเอียดหน้าบานลายโค้ง"
+    ],
+    "caption": [
+      "An illuminated shelf sits beside the arched mirror.",
+      "ชั้นวางมีไฟซ่อนอยู่ข้างกระจกทรงโค้ง"
+    ],
+    "photoNumber": 12
+  },
+  {
+    "id": "wood-framed-tv-cabinet",
+    "label": [
+      "Wood-framed TV cabinet",
+      "ตู้ทีวีกรอบไม้"
+    ],
+    "caption": [
+      "Two light drawers fit inside an open wood frame.",
+      "ลิ้นชักสีอ่อนสองช่องอยู่ในกรอบไม้แบบเปิด"
+    ],
+    "photoNumber": 13
+  },
+  {
+    "id": "fluted-round-stool",
+    "label": [
+      "Fluted round stool",
+      "สตูลกลมลายจีบ"
+    ],
+    "caption": [
+      "Vertical seams circle the cream seat above a dark base.",
+      "ตะเข็บแนวตั้งล้อมรอบเบาะสีครีมเหนือฐานสีเข้ม"
+    ],
+    "photoNumber": 14
+  },
+  {
+    "id": "round-plant-stand",
+    "label": [
+      "Round plant stand",
+      "ชั้นวางต้นไม้ทรงกลม"
+    ],
+    "caption": [
+      "A round wood tray rests on a slim black frame.",
+      "ถาดไม้ทรงกลมวางบนโครงเหล็กสีดำเพรียวบาง"
+    ],
+    "photoNumber": 15
+  },
+  {
+    "id": "nesting-sofa-tables",
+    "label": [
+      "Small tables beside the sofa",
+      "โต๊ะเล็กข้างโซฟา"
+    ],
+    "caption": [
+      "A round table pairs with a larger table with rounded corners.",
+      "โต๊ะกลมขนาดเล็กวางคู่กับโต๊ะทรงเหลี่ยมมุมมน"
+    ],
+    "photoNumber": 16
+  }
+]

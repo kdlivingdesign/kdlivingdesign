@@ -1,0 +1,130 @@
+import { href, tr } from "./site.js";
+import { directionsUrl, showroomCompany, showroomCoordinates, showroomTaxId } from "./showroomContact.js";
+import { contactChannels } from "../features/contact/channels.js";
+import { rooms } from "./products.js";
+import { productSearchName } from "./productNames.js";
+
+const previewHost = "kd-home-design-champagne.axialsole32.chatgpt.site";
+const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const address = configuredUrl || previewHost;
+const parsedUrl = new URL(address.includes("://") ? address : "https://" + address);
+if (!["https:", "http:"].includes(parsedUrl.protocol) || parsedUrl.username || parsedUrl.password) {
+  throw new Error("NEXT_PUBLIC_SITE_URL must be an HTTP or HTTPS website address without credentials.");
+}
+export const siteOrigin = parsedUrl.origin;
+const host = parsedUrl.hostname.toLowerCase().replace(/\.$/, "");
+export const siteIndexable = Boolean(configuredUrl) && host !== previewHost &&
+  !/(^|\.)localhost$|^127\.|^\[::1\]$/.test(host) &&
+  process.env.NODE_ENV !== "development" && process.env.VERCEL_ENV !== "preview";
+export const absoluteUrl = path => new URL(path, siteOrigin).href;
+export function languageAlternates(page, params) {
+  const th = absoluteUrl(href("th", page, params));
+  return { th, en: absoluteUrl(href("en", page, params)), "x-default": th };
+}
+export const businessName = "KD Home Design";
+const businessId = absoluteUrl("/#business");
+
+const builtInServiceArea = {
+  "@type": "AdministrativeArea", name: "ขอนแก่น", alternateName: "Khon Kaen",
+  containedInPlace: { "@type": "Country", name: "Thailand" },
+};
+
+export function websiteStructuredData(lang, configuredChannels) {
+  const channels = contactChannels(lang, configuredChannels);
+  const phones = channels.filter(c => c.type === "phone" && c.url.startsWith("tel:"));
+  const email = channels.find(c => c.type === "email" && c.url.startsWith("mailto:"))?.url.slice(7);
+  const social = channels.filter(c => c.type === "facebook" && c.url.startsWith("https://")).map(c => c.url);
+  const bangkok = tr(lang, "Bangkok", "กรุงเทพมหานคร");
+  const khonKaen = tr(lang, "Khon Kaen", "ขอนแก่น");
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization", "@id": businessId, name: businessName,
+        legalName: showroomCompany[lang], taxID: showroomTaxId, email,
+        description: social.length ? tr(lang,
+          "Furniture sales through our website and Facebook Page. Our head office is in Bangkok. Khon Kaen city is our stock and distribution hub for planned expansion to northern and northeastern Thailand.",
+          "จำหน่ายเฟอร์นิเจอร์ผ่านเว็บไซต์และเพจ Facebook สำนักงานใหญ่อยู่กรุงเทพฯ สินค้าอยู่ในตัวเมืองขอนแก่น ใช้ขอนแก่นเป็นศูนย์กลางสำหรับแผนกระจายสินค้าไปภาคเหนือและภาคอีสาน")
+          : tr(lang, "Furniture from our Khon Kaen distribution hub. Head office in Bangkok.", "จำหน่ายเฟอร์นิเจอร์จากศูนย์กระจายสินค้าในขอนแก่น สำนักงานใหญ่อยู่กรุงเทพฯ"),
+        address: {
+          "@type": "PostalAddress", addressLocality: bangkok, addressCountry: "TH",
+        },
+        location: [
+          {
+            "@type": "Place", name: tr(lang, "Khon Kaen city furniture hub", "ศูนย์กระจายเฟอร์นิเจอร์ในตัวเมืองขอนแก่น"),
+            address: { "@type": "PostalAddress", addressLocality: khonKaen, addressRegion: khonKaen, addressCountry: "TH" },
+          },
+          ...channels.filter(c => c.type === "map").map(c => ({
+            "@type": "Place", name: c.url === directionsUrl ? tr(lang, "Chum Phae contact address", "ที่อยู่ติดต่อในอำเภอชุมแพ") : c.label,
+            address: c.detail || undefined, hasMap: absoluteUrl(c.url),
+            ...(c.url === directionsUrl && {geo: { "@type": "GeoCoordinates", ...showroomCoordinates }}),
+          })),
+        ],
+        sameAs: social.length ? social : undefined,
+        url: absoluteUrl("/"), logo: absoluteUrl("/assets/kd-monogram.png"),
+        telephone: phones[0]?.url.slice(4),
+        contactPoint: phones.map(phone => ({
+          "@type": "ContactPoint", telephone: phone.url.slice(4), contactType: "customer service",
+          email, url: absoluteUrl(href(lang, "contact")),
+        })),
+      },
+      {
+        "@type": "WebSite", "@id": absoluteUrl("/#website"), url: absoluteUrl("/"),
+        name: businessName, inLanguage: ["th-TH", "en"], publisher: { "@id": businessId },
+        description: tr(lang, "QUANU furniture catalog with prices, dimensions and ordering enquiries from our Khon Kaen hub.",
+          "แคตตาล็อกเฟอร์นิเจอร์ QUANU พร้อมราคา ขนาด และช่องทางสอบถามการสั่งซื้อจากศูนย์กระจายสินค้าขอนแก่น"),
+      },
+      {
+        "@type": "Service", "@id": absoluteUrl("/#furniture-built-ins"),
+        name: tr(lang, "Custom built-ins in Khon Kaen province", "งานบิวท์อินในจังหวัดขอนแก่น"),
+        serviceType: tr(lang, "Custom built-in furniture", "งานเฟอร์นิเจอร์บิวท์อิน"),
+        areaServed: builtInServiceArea, provider: { "@id": businessId }, url: absoluteUrl(href(lang, "projects", { study: "builtin" })),
+      },
+    ],
+  };
+}
+
+export function productStructuredData(lang, product) {
+  const url = absoluteUrl(href(lang, "product", { id: product.id }));
+  const name = productSearchName(lang, product);
+  const image = product.gallery.map(absoluteUrl);
+  const offer = (price, offerUrl) => ({
+    "@type": "Offer", price, priceCurrency: "THB", url: offerUrl, seller: { "@id": businessId },
+  });
+  const identity = product.variants?.length ? {
+    "@type": "ProductGroup",
+    productGroupID: product.id,
+    variesBy: ["https://schema.org/size"],
+    hasVariant: product.variants.map(variant => {
+      const variantUrl = absoluteUrl(href(lang, "product", { id: product.id, variant: variant.sku }));
+      const size = tr(lang, variant.label, variant.labelTh);
+      return {
+        "@type": "Product", "@id": variantUrl + "#product", name: name + " – " + size, sku: variant.sku, size, image,
+        description: tr(lang, variant.dimensions, variant.dimensionsTh), url: variantUrl,
+        offers: offer(variant.price, variantUrl),
+      };
+    }),
+  } : {
+    "@type": "Product", sku: product.sku, offers: offer(product.price, url),
+    size: tr(lang, product.dimensions, product.dimensionsTh),
+  };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        ...identity, "@id": url + "#product", name, ...(lang === "th" && { alternateName: product.name }),
+        description: tr(lang, product.description, product.th), image,
+        category: rooms[product.category][lang], material: tr(lang, product.material, product.materialTh),
+        brand: { "@type": "Brand", name: "QUANU" }, url,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: tr(lang, "Furniture", "เฟอร์นิเจอร์"), item: absoluteUrl(href(lang, "products")) },
+          { "@type": "ListItem", position: 2, name: rooms[product.category][lang], item: absoluteUrl(href(lang, "room", { room: product.category })) },
+          { "@type": "ListItem", position: 3, name, item: url },
+        ],
+      },
+    ],
+  };
+}

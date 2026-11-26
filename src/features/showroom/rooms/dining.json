@@ -1,0 +1,170 @@
+[
+  {
+    "id": "dining-by-the-window",
+    "label": [
+      "Round table by the window",
+      "โต๊ะกลมริมหน้าต่าง"
+    ],
+    "caption": [
+      "Soft window light falls on the round tabletop and its serving tray.",
+      "แสงจากหน้าต่างตกบนโต๊ะกลมและถาดกลางโต๊ะ"
+    ],
+    "photoNumber": 1
+  },
+  {
+    "id": "walnut-marquetry",
+    "label": [
+      "Walnut dining set",
+      "ชุดโต๊ะอาหารสีวอลนัท"
+    ],
+    "caption": [
+      "Cream chairs surround a wood-grain table with a geometric pattern.",
+      "เก้าอี้สีครีมล้อมโต๊ะอาหารลายไม้เรขาคณิต"
+    ],
+    "photoNumber": 3
+  },
+  {
+    "id": "pale-top-breakfast",
+    "label": [
+      "Breakfast table",
+      "โต๊ะมื้อเช้า"
+    ],
+    "caption": [
+      "The pale tabletop contrasts with the black legs and tan dining chairs.",
+      "หน้าโต๊ะสีอ่อนตัดกับขาสีดำและเก้าอี้สีน้ำตาลอ่อน"
+    ],
+    "photoNumber": 4
+  },
+  {
+    "id": "white-and-brass",
+    "label": [
+      "White and gold dining set",
+      "ชุดโต๊ะอาหารขาวทอง"
+    ],
+    "caption": [
+      "A white marble-look top sits above slim gold legs.",
+      "หน้าโต๊ะสีขาวลายหินอ่อนวางบนขาโต๊ะสีทองทรงเรียว"
+    ],
+    "photoNumber": 5
+  },
+  {
+    "id": "cream-chair-pair",
+    "label": [
+      "Dining corner for two",
+      "มุมอาหารสำหรับสองคน"
+    ],
+    "caption": [
+      "Two curved-back chairs face each other across a compact wood table.",
+      "เก้าอี้พนักโค้งสองตัววางหันเข้าหากันคนละฝั่งของโต๊ะไม้"
+    ],
+    "photoNumber": 6
+  },
+  {
+    "id": "two-tone-seats",
+    "label": [
+      "Two-tone dining chairs",
+      "เก้าอี้อาหารสองสี"
+    ],
+    "caption": [
+      "The chairs pair a pale outer back with a warm tan seat.",
+      "เก้าอี้จับคู่พนักด้านนอกสีอ่อนกับเบาะสีน้ำตาล"
+    ],
+    "photoNumber": 7
+  },
+  {
+    "id": "inlaid-tabletop",
+    "label": [
+      "Geometric wood grain",
+      "ลายไม้บนหน้าโต๊ะ"
+    ],
+    "caption": [
+      "Wood grain changes direction across the tabletop and meets at the rounded edge.",
+      "ลายไม้สลับทิศทางบนหน้าโต๊ะที่เก็บขอบโค้งมน"
+    ],
+    "photoNumber": 8
+  },
+  {
+    "id": "soft-square-corner",
+    "label": [
+      "Rounded tabletop edge",
+      "ขอบโต๊ะโค้งมน"
+    ],
+    "caption": [
+      "A close view shows the layered edge above a rounded black table leg.",
+      "ภาพใกล้แสดงขอบหน้าโต๊ะซ้อนชั้นเหนือขาโต๊ะสีดำ"
+    ],
+    "photoNumber": 9
+  },
+  {
+    "id": "walnut-seat-frame",
+    "label": [
+      "Curved-back chair",
+      "เก้าอี้พนักโค้ง"
+    ],
+    "caption": [
+      "An open wood frame supports the cream backrest and rounded seat.",
+      "โครงไม้แบบโปร่งรองรับพนักสีครีมและเบาะทรงมน"
+    ],
+    "photoNumber": 10
+  },
+  {
+    "id": "marble-edge",
+    "label": [
+      "Marble-look tabletop",
+      "หน้าโต๊ะลายหินอ่อน"
+    ],
+    "caption": [
+      "Fine grey veins cross the white top beside a polished gold leg.",
+      "ลายเส้นสีเทาพาดบนหน้าโต๊ะสีขาวเหนือขาโต๊ะสีทอง"
+    ],
+    "photoNumber": 11
+  },
+  {
+    "id": "showroom-dining-row",
+    "label": [
+      "Dining tables along the wall",
+      "โต๊ะอาหารริมผนัง"
+    ],
+    "caption": [
+      "Compact dining sets sit in a row beneath warm wall lights.",
+      "ชุดโต๊ะอาหารขนาดกะทัดรัดเรียงใต้ไฟผนังโทนอุ่น"
+    ],
+    "photoNumber": 12
+  },
+  {
+    "id": "table-and-chairs-tucked",
+    "label": [
+      "Chairs tucked under the table",
+      "เก้าอี้สอดใต้โต๊ะ"
+    ],
+    "caption": [
+      "The tan chairs fit between the rounded legs of the pale dining table.",
+      "เก้าอี้สีน้ำตาลอ่อนสอดอยู่ระหว่างขาทรงมนของโต๊ะสีอ่อน"
+    ],
+    "photoNumber": 13
+  },
+  {
+    "id": "chair-upholstery",
+    "label": [
+      "Stitched chair back",
+      "รอยเย็บพนักเก้าอี้"
+    ],
+    "caption": [
+      "Vertical stitching and small folds shape the pale upholstered back.",
+      "รอยเย็บแนวตั้งและจีบเล็ก ๆ บนพนักบุสีอ่อน"
+    ],
+    "photoNumber": 14
+  },
+  {
+    "id": "wood-and-white-seating",
+    "label": [
+      "Wood seats with white frames",
+      "เก้าอี้ไม้โครงสีขาว"
+    ],
+    "caption": [
+      "Dark seats and backrests contrast with the white chair frames.",
+      "เบาะนั่งและพนักสีไม้เข้มตัดกับโครงเก้าอี้สีขาว"
+    ],
+    "photoNumber": 15
+  }
+]

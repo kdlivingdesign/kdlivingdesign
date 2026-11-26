@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.next-*/
+out/
+debug.log
+.env*
+.dev.vars*
+next-env.d.ts
+!.env.example
+.cms-data/
+.wrangler/
+.vite/
+.vinext/
+dist/

@@ -1,0 +1,218 @@
+[
+  {
+    "id": "camel-leather-bed",
+    "label": [
+      "Caramel leather bed",
+      "เตียงหนังสีคาราเมล"
+    ],
+    "caption": [
+      "A caramel bed with two padded headrests and a low upholstered frame.",
+      "เตียงสีคาราเมลพร้อมพนักพิงบุคู่และฐานเตี้ยหุ้มหนัง"
+    ],
+    "photoNumber": 6
+  },
+  {
+    "id": "glass-screen-bedroom",
+    "label": [
+      "Bed behind a glass screen",
+      "เตียงหลังกระจกกั้นห้อง"
+    ],
+    "caption": [
+      "Smoked glass screens frame a wood bed with a pale inset headboard.",
+      "กระจกสีชาคั่นพื้นที่ข้างเตียงไม้หัวบุนวมสีอ่อน"
+    ],
+    "photoNumber": 3
+  },
+  {
+    "id": "bedroom-writing-desk",
+    "label": [
+      "Bedroom writing desk",
+      "โต๊ะทำงานในห้องนอน"
+    ],
+    "caption": [
+      "A slim wood desk and an ochre upholstered chair sit beside a cream cabinet.",
+      "โต๊ะไม้ทรงบางกับเก้าอี้บุสีน้ำตาลส้มข้างตู้สีครีม"
+    ],
+    "photoNumber": 1
+  },
+  {
+    "id": "bear-headboard",
+    "label": [
+      "Mint bear bed",
+      "เตียงหัวหมีสีมินต์"
+    ],
+    "caption": [
+      "A mint and white bed with a bear-face headboard and matching bedside storage.",
+      "เตียงสีมินต์สลับขาว หัวเตียงลายหน้าหมีและตู้ข้างเตียงเข้าชุด"
+    ],
+    "photoNumber": 7
+  },
+  {
+    "id": "cream-sofa-back-bed",
+    "label": [
+      "Cream sofa-back bed",
+      "เตียงพนักพิงทรงโซฟาสีครีม"
+    ],
+    "caption": [
+      "Two angled cushions form the headboard above the cream upholstered frame.",
+      "หัวเตียงบุเบาะคู่ทรงเอียง รับกับฐานเตียงหุ้มสีครีม"
+    ],
+    "photoNumber": 8
+  },
+  {
+    "id": "walnut-round-vanity",
+    "label": [
+      "Walnut dressing table",
+      "โต๊ะเครื่องแป้งสีวอลนัท"
+    ],
+    "caption": [
+      "A round mirror sits above a walnut dressing table with slender dark legs.",
+      "กระจกทรงกลมเหนือโต๊ะเครื่องแป้งสีวอลนัท ขาโต๊ะโลหะสีเข้ม"
+    ],
+    "photoNumber": 5
+  },
+  {
+    "id": "cream-bedside-drawers",
+    "label": [
+      "Cream two-drawer nightstand",
+      "ตู้ข้างเตียงสองลิ้นชักสีครีม"
+    ],
+    "caption": [
+      "Gold oval pulls and a slim metal base frame two cream drawers.",
+      "มือจับทรงรีสีทองและฐานโลหะทรงบางรับกับลิ้นชักสีครีมสองชั้น"
+    ],
+    "photoNumber": 9
+  },
+  {
+    "id": "oat-leather-bed",
+    "label": [
+      "Oat leather bed",
+      "เตียงหนังสีเบจ"
+    ],
+    "caption": [
+      "An oat-coloured frame and paired headrests give this bed a soft outline.",
+      "เตียงหนังโทนเบจพร้อมพนักพิงคู่ที่ขอบโค้งนุ่ม"
+    ],
+    "photoNumber": 10
+  },
+  {
+    "id": "pink-vanity",
+    "label": [
+      "Blush dressing table",
+      "โต๊ะเครื่องแป้งสีชมพูอ่อน"
+    ],
+    "caption": [
+      "A rectangular mirror and a small stool pair with a slim blush dressing table.",
+      "โต๊ะเครื่องแป้งสีชมพูอ่อนคู่กระจกสี่เหลี่ยมและสตูลทรงกลม"
+    ],
+    "photoNumber": 11
+  },
+  {
+    "id": "lindberg-bedside",
+    "label": [
+      "Wood and cream nightstand",
+      "ตู้ข้างเตียงลายไม้สลับครีม"
+    ],
+    "caption": [
+      "Cream drawer fronts sit inside a wood-grain cabinet with matching wood pulls.",
+      "หน้าลิ้นชักสีครีมอยู่ในโครงตู้ลายไม้พร้อมมือจับไม้"
+    ],
+    "photoNumber": 12
+  },
+  {
+    "id": "soft-grey-guest-bed",
+    "label": [
+      "Grey upholstered guest bed",
+      "เตียงบุผ้าสีเทาในห้องพัก"
+    ],
+    "caption": [
+      "A grey upholstered headboard stands against a muted clay wall.",
+      "หัวเตียงบุนวมสีเทาวางชิดผนังโทนดิน"
+    ],
+    "photoNumber": 2
+  },
+  {
+    "id": "caramel-leather-headrest",
+    "label": [
+      "Folded leather headrest",
+      "ขอบพนักพิงหนังพับ"
+    ],
+    "caption": [
+      "A close view of the folded caramel headrest shows its seam and leather grain.",
+      "ภาพใกล้ของพนักพิงหนังสีคาราเมล เผยแนวตะเข็บและลายหนัง"
+    ],
+    "photoNumber": 13
+  },
+  {
+    "id": "cream-cabinet-niche",
+    "label": [
+      "Cream cabinet with an open niche",
+      "ตู้สีครีมพร้อมช่องเปิด"
+    ],
+    "caption": [
+      "Flush cream doors sit above an open wood-lined shelf near the bed.",
+      "บานตู้สีครีมผิวเรียบอยู่เหนือช่องเก็บของเปิดกรุผิวไม้ข้างเตียง"
+    ],
+    "photoNumber": 14
+  },
+  {
+    "id": "cognac-sofa-back-bed",
+    "label": [
+      "Cognac sofa-back bed",
+      "เตียงพนักพิงทรงโซฟาสีน้ำตาล"
+    ],
+    "caption": [
+      "The cognac upholstery continues from the twin padded headboard to the bed frame.",
+      "หนังสีน้ำตาลหุ้มต่อเนื่องจากหัวเตียงบุนวมคู่ถึงฐานเตียง"
+    ],
+    "photoNumber": 15
+  },
+  {
+    "id": "mint-bear-bedside",
+    "label": [
+      "Bear-face bedside cabinet",
+      "ตู้ข้างเตียงลายหน้าหมี"
+    ],
+    "caption": [
+      "A mint drawer sits below the bear-face front of a small white bedside cabinet.",
+      "ตู้ข้างเตียงสีขาวลายหน้าหมีกับลิ้นชักสีมินต์ด้านล่าง"
+    ],
+    "photoNumber": 16
+  },
+  {
+    "id": "cream-oval-vanity",
+    "label": [
+      "Cream oval-mirror vanity",
+      "โต๊ะเครื่องแป้งสีครีมพร้อมกระจกวงรี"
+    ],
+    "caption": [
+      "A pale dressing table and oval mirror fit neatly into a bedroom corner.",
+      "โต๊ะเครื่องแป้งสีอ่อนกับกระจกวงรีวางพอดีมุมห้องนอน"
+    ],
+    "photoNumber": 17
+  },
+  {
+    "id": "two-drawers-open",
+    "label": [
+      "Nightstand storage",
+      "ลิ้นชักเก็บของข้างเตียง"
+    ],
+    "caption": [
+      "Both drawers open to show the storage inside the cream nightstand.",
+      "ลิ้นชักทั้งสองเปิดให้เห็นพื้นที่เก็บของภายในตู้ข้างเตียงสีครีม"
+    ],
+    "photoNumber": 18
+  },
+  {
+    "id": "waterfall-bedroom",
+    "label": [
+      "Waterfall wall panel",
+      "ผนังภาพน้ำตก"
+    ],
+    "caption": [
+      "A lit waterfall scene between sheer curtains brings colour to the bedroom.",
+      "ภาพน้ำตกประดับไฟระหว่างม่านโปร่งเพิ่มสีสันให้ห้องนอน"
+    ],
+    "photoNumber": 4
+  }
+]

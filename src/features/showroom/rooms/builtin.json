@@ -1,0 +1,362 @@
+[
+  {
+    "id": "walnut-tv-wall",
+    "label": [
+      "Walnut media wall",
+      "ผนังทีวีสีวอลนัท"
+    ],
+    "caption": [
+      "Walnut shelves frame a TV set against pale veined stone.",
+      "ชั้นสีวอลนัทล้อมทีวีบนแผ่นหินลายอ่อน"
+    ],
+    "photoNumber": 1
+  },
+  {
+    "id": "cream-study-cabinet",
+    "label": [
+      "Study cabinet",
+      "ตู้เก็บของมุมทำงาน"
+    ],
+    "caption": [
+      "Cream cabinetry with an oak-lined display niche sits beside a writing desk.",
+      "ตู้สีครีมพร้อมช่องโชว์กรุไม้อยู่ข้างโต๊ะทำงาน"
+    ],
+    "photoNumber": 5
+  },
+  {
+    "id": "smoked-glass-screen",
+    "label": [
+      "Smoked-glass screen",
+      "ฉากกระจกสีชา"
+    ],
+    "caption": [
+      "Tall tinted glass panels divide a quiet dressing area.",
+      "กระจกสีชาบานสูงกั้นมุมแต่งตัว"
+    ],
+    "photoNumber": 6
+  },
+  {
+    "id": "walnut-open-divider",
+    "label": [
+      "Open timber divider",
+      "ฉากกั้นไม้โปร่ง"
+    ],
+    "caption": [
+      "Upright timber slats let light pass between seating and dining areas.",
+      "ระแนงไม้แนวตั้งให้แสงผ่านระหว่างมุมนั่งเล่นกับมุมกินข้าว"
+    ],
+    "photoNumber": 7
+  },
+  {
+    "id": "round-mirror-nook",
+    "label": [
+      "Round mirror nook",
+      "มุมกระจกทรงกลม"
+    ],
+    "caption": [
+      "A round brass-tone mirror hangs above a cream dressing counter.",
+      "กระจกกลมขอบสีทองอยู่เหนือเคาน์เตอร์แต่งตัวสีครีม"
+    ],
+    "photoNumber": 8
+  },
+  {
+    "id": "green-accent-cabinet",
+    "label": [
+      "Olive display cabinet",
+      "ตู้โชว์สีเขียวมะกอก"
+    ],
+    "caption": [
+      "Olive fronts and fine brass lines accent a walnut storage wall.",
+      "หน้าบานสีเขียวมะกอกตัดกับไม้และเส้นสีทอง"
+    ],
+    "photoNumber": 9
+  },
+  {
+    "id": "oak-entry-seat",
+    "label": [
+      "Oak entry seat",
+      "ม้านั่งบิวท์อินหน้าโถง"
+    ],
+    "caption": [
+      "A recessed oak seat fits between cream storage cabinets.",
+      "ม้านั่งกรุไม้โอ๊กอยู่ระหว่างตู้เก็บของสีครีม"
+    ],
+    "photoNumber": 10
+  },
+  {
+    "id": "stone-and-fluting",
+    "label": [
+      "Stone and fluted wood",
+      "หินลายอ่อนกับไม้เซาะร่อง"
+    ],
+    "caption": [
+      "Pale stone meets fluted walnut under a softly lit shelf.",
+      "แผ่นหินลายอ่อนต่อกับไม้วอลนัทเซาะร่องใต้ชั้นซ่อนไฟ"
+    ],
+    "photoNumber": 11
+  },
+  {
+    "id": "console-display-niche",
+    "label": [
+      "Recessed console",
+      "ตู้เตี้ยในช่องผนัง"
+    ],
+    "caption": [
+      "An ivory low cabinet fills a recessed wall beneath open shelves.",
+      "ตู้เตี้ยสีงาช้างพอดีกับช่องผนังใต้ชั้นเปิด"
+    ],
+    "photoNumber": 12
+  },
+  {
+    "id": "timber-window-bench",
+    "label": [
+      "Window storage bench",
+      "ม้านั่งเก็บของริมหน้าต่าง"
+    ],
+    "caption": [
+      "A long walnut-and-cream bench adds storage beneath the window.",
+      "ม้านั่งสีไม้และครีมเพิ่มที่เก็บของใต้หน้าต่าง"
+    ],
+    "photoNumber": 13
+  },
+  {
+    "id": "material-selection-tray",
+    "label": [
+      "Finish samples",
+      "ตัวอย่างวัสดุ"
+    ],
+    "caption": [
+      "Walnut, cream and stone samples sit side by side in a case.",
+      "ตัวอย่างไม้สีวอลนัท แผ่นสีครีม และหินวางเทียบกันในกล่อง"
+    ],
+    "photoNumber": 4
+  },
+  {
+    "id": "glass-door-wardrobe",
+    "label": [
+      "Glass-front wardrobe",
+      "ตู้เสื้อผ้าหน้าบานกระจก"
+    ],
+    "caption": [
+      "Dark metal frames outline glass doors on a fitted wardrobe.",
+      "กรอบโลหะสีเข้มล้อมบานกระจกของตู้เสื้อผ้าบิวท์อิน"
+    ],
+    "photoNumber": 14
+  },
+  {
+    "id": "floating-desk-wall",
+    "label": [
+      "Floating writing desk",
+      "โต๊ะเขียนหนังสือติดผนัง"
+    ],
+    "caption": [
+      "A slim wood desk runs beneath cream wall cabinets.",
+      "โต๊ะไม้หน้าบางพาดอยู่ใต้ตู้แขวนสีครีม"
+    ],
+    "photoNumber": 15
+  },
+  {
+    "id": "bookcase-bridge",
+    "label": [
+      "Bridging bookcase",
+      "ชั้นหนังสือเชื่อมผนัง"
+    ],
+    "caption": [
+      "A row of walnut shelves links two tall bookcases.",
+      "ชั้นไม้วอลนัทแนวนอนเชื่อมตู้หนังสือสูงสองฝั่ง"
+    ],
+    "photoNumber": 16
+  },
+  {
+    "id": "slatted-breakfast-counter",
+    "label": [
+      "Slatted breakfast counter",
+      "เคาน์เตอร์พร้อมระแนงไม้"
+    ],
+    "caption": [
+      "Open timber slats stand above a compact breakfast counter.",
+      "ระแนงไม้โปร่งพาดเหนือเคาน์เตอร์อาหารเช้าขนาดเล็ก"
+    ],
+    "photoNumber": 17
+  },
+  {
+    "id": "ivory-drawer-detail",
+    "label": [
+      "Grooved cabinet fronts",
+      "หน้าบานเซาะร่อง"
+    ],
+    "caption": [
+      "Fine vertical grooves texture the ivory doors beside an open shelf.",
+      "หน้าบานสีงาช้างเซาะร่องแนวตั้งอยู่ข้างชั้นเปิด"
+    ],
+    "photoNumber": 18
+  },
+  {
+    "id": "reeded-vanity-wall",
+    "label": [
+      "Reeded dressing wall",
+      "ผนังแต่งตัวไม้เซาะร่อง"
+    ],
+    "caption": [
+      "A narrow band of reeded wood runs beside a round mirror.",
+      "ไม้เซาะร่องแนวตั้งอยู่ข้างกระจกกลม"
+    ],
+    "photoNumber": 19
+  },
+  {
+    "id": "olive-cabinet-inlay",
+    "label": [
+      "Brass inlay detail",
+      "เส้นทองฝังหน้าบาน"
+    ],
+    "caption": [
+      "Brass lines cross the ribbed olive cabinet front.",
+      "เส้นสีทองพาดทแยงบนหน้าบานสีเขียวมะกอกเซาะร่อง"
+    ],
+    "photoNumber": 20
+  },
+  {
+    "id": "bedside-storage-wall",
+    "label": [
+      "Bedside storage wall",
+      "ตู้เก็บของข้างเตียง"
+    ],
+    "caption": [
+      "A wood-lined bedside shelf sits within tall cream cabinetry.",
+      "ชั้นไม้ข้างเตียงอยู่ในตู้บิวท์อินสีครีมทรงสูง"
+    ],
+    "photoNumber": 21
+  },
+  {
+    "id": "dining-display-wall",
+    "label": [
+      "Dining display wall",
+      "ตู้โชว์ในห้องอาหาร"
+    ],
+    "caption": [
+      "Cream lower cabinets and wood shelving line the dining wall.",
+      "ตู้ล่างสีครีมและชั้นไม้เรียงตลอดผนังห้องอาหาร"
+    ],
+    "photoNumber": 22
+  },
+  {
+    "id": "display-column",
+    "label": [
+      "Lit display column",
+      "ตู้โชว์ทรงสูงซ่อนไฟ"
+    ],
+    "caption": [
+      "Warm lights pick out ceramics in a tall walnut display column.",
+      "ไฟโทนอุ่นส่องเซรามิกในตู้โชว์ไม้วอลนัททรงสูง"
+    ],
+    "photoNumber": 23
+  },
+  {
+    "id": "mirrored-work-counter",
+    "label": [
+      "Mirrored counter",
+      "เคาน์เตอร์พร้อมกระจก"
+    ],
+    "caption": [
+      "A rectangular mirror and timber shelves sit above a compact counter.",
+      "กระจกสี่เหลี่ยมและชั้นไม้อยู่เหนือเคาน์เตอร์ขนาดเล็ก"
+    ],
+    "photoNumber": 24
+  },
+  {
+    "id": "dark-frame-entry",
+    "label": [
+      "Glass entry partition",
+      "ฉากกระจกโถงทางเข้า"
+    ],
+    "caption": [
+      "Tall tinted glass panels mark the edge of an entrance hall.",
+      "กระจกสีชาบานสูงกั้นโถงทางเข้า"
+    ],
+    "photoNumber": 25
+  },
+  {
+    "id": "fluted-corner-cabinet",
+    "label": [
+      "Fluted corner cabinet",
+      "ตู้เข้ามุมไม้เซาะร่อง"
+    ],
+    "caption": [
+      "Vertical walnut fluting wraps the edge of a cream cabinet.",
+      "ไม้สีวอลนัทเซาะร่องหุ้มมุมตู้สีครีม"
+    ],
+    "photoNumber": 26
+  },
+  {
+    "id": "wide-window-workspace",
+    "label": [
+      "Window workspace",
+      "โต๊ะทำงานริมหน้าต่าง"
+    ],
+    "caption": [
+      "A full-width wood desktop connects low storage units by the window.",
+      "หน้าโต๊ะไม้ยาวเชื่อมตู้เตี้ยริมหน้าต่าง"
+    ],
+    "photoNumber": 27
+  },
+  {
+    "id": "olive-coffee-niche",
+    "label": [
+      "Olive coffee niche",
+      "มุมกาแฟสีเขียวมะกอก"
+    ],
+    "caption": [
+      "A timber-lined coffee niche sits above olive storage doors.",
+      "ช่องไม้สำหรับชงกาแฟอยู่เหนือตู้สีเขียวมะกอก"
+    ],
+    "photoNumber": 28
+  },
+  {
+    "id": "low-oak-display",
+    "label": [
+      "Low display ledge",
+      "ชั้นโชว์เตี้ยสีโอ๊ก"
+    ],
+    "caption": [
+      "Open shelving breaks up a low run of cream drawers.",
+      "ชั้นเปิดคั่นระหว่างลิ้นชักสีครีมของตู้เตี้ย"
+    ],
+    "photoNumber": 29
+  },
+  {
+    "id": "perforated-headboard-wall",
+    "label": [
+      "Patterned timber wall",
+      "ผนังไม้ลายวงกลม"
+    ],
+    "caption": [
+      "Round recesses form a repeating pattern above a pale headboard.",
+      "ช่องวงกลมเรียงเป็นลายเหนือหัวเตียงสีอ่อน"
+    ],
+    "photoNumber": 30
+  },
+  {
+    "id": "entry-pigeonholes",
+    "label": [
+      "Entry storage cubbies",
+      "ช่องเก็บของหน้าโถง"
+    ],
+    "caption": [
+      "Vertical dividers organize open storage in a low entry cabinet.",
+      "แผงกั้นแนวตั้งแบ่งช่องเก็บของในตู้เตี้ยหน้าโถง"
+    ],
+    "photoNumber": 31
+  },
+  {
+    "id": "wood-and-stone-samples",
+    "label": [
+      "Wood and stone finishes",
+      "ตัวอย่างไม้และหิน"
+    ],
+    "caption": [
+      "Walnut fluting, cream board and veined stone are shown together.",
+      "วางไม้เซาะร่องสีวอลนัท แผ่นสีครีม และหินลายอ่อนคู่กัน"
+    ],
+    "photoNumber": 32
+  }
+]

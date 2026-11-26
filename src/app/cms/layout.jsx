@@ -1,0 +1,16 @@
+import "../../styles/globals.css";
+import "../../features/cms/admin/workspace.css";
+
+export const metadata = {
+  title: "Content studio · KD Home Design",
+  robots: { index: false, follow: false, nocache: true },
+  icons: { icon: "/assets/kd-monogram.png" },
+};
+
+export default function CmsLayout({ children }) {
+  return (
+    <html lang="th">
+      <body>{children}</body>
+    </html>
+  );
+}

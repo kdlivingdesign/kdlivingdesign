@@ -1,0 +1,27 @@
+import "../styles/globals.css";
+import "../styles/home.css";
+import "../styles/about.css";
+import "../styles/products.css";
+import "../styles/product.css";
+import "../styles/projects.css";
+import "../styles/contact.css";
+import SiteShell from "./SiteShell";
+import StructuredData from "./StructuredData";
+import { siteOrigin, websiteStructuredData } from "../lib/seo";
+import { published } from "../lib/published";
+import { builtInChatPhotos } from "../features/showroom/chatPhotos";
+
+export const baseMetadata = {
+  metadataBase: new URL(siteOrigin),
+  title: { default: "KD Home Design", template: "%s · KD Home Design" },
+  icons: {icon: "/assets/kd-monogram.png"},
+};
+
+export default async function Document({ lang, children }) {
+  const [channels, products, projects] = await Promise.all(["settings", "products", "projects"].map(kind => published(kind)));
+  return <html lang={lang} data-scroll-behavior="smooth"><body>
+    <StructuredData data={websiteStructuredData(lang, channels)}/>
+    <SiteShell lang={lang} channels={channels} products={products} studyIds={projects.map(study => study.id)}
+      builtInPhotos={builtInChatPhotos(lang, projects)}>{children}</SiteShell>
+  </body></html>;
+}

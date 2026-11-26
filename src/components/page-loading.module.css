@@ -1,0 +1,107 @@
+.content { display: contents; }
+
+.announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-block-size: calc(100svh - var(--header-height, 5rem));
+  padding: var(--space-section) var(--edge);
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 50% 36%, #fffdf8 5%, transparent 65%),
+    linear-gradient(150deg, var(--paper), #eee3cf);
+}
+
+.stage::before {
+  position: absolute;
+  z-index: -1;
+  inset: clamp(.625rem, 2.1vw, 2rem);
+  border: 1px solid #cbb793;
+  content: "";
+  pointer-events: none;
+}
+
+.identity {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 6.25rem;
+  height: 6.25rem;
+  margin-bottom: var(--space-lg);
+  border: 1px solid #c8b28a;
+  border-radius: 50%;
+  background: #fffcf5;
+  box-shadow: 0 0 0 .28rem #fff8e9, 0 0 0 calc(.28rem + 1px) #deceb2;
+}
+
+.mark img {
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: contain;
+}
+
+.brand {
+  display: grid;
+  justify-items: center;
+  color: #614a2b;
+  text-transform: uppercase;
+}
+
+.brand strong {
+  font: 600 var(--font-size-display)/1 var(--serif);
+  letter-spacing: .12em;
+  padding-inline-start: .12em;
+}
+
+.brand span {
+  font: 500 var(--font-size-body)/1.6 var(--sans);
+  letter-spacing: .36em;
+  padding-inline-start: .36em;
+}
+
+.track {
+  width: 7rem;
+  height: 3px;
+  margin: var(--space-lg) 0 var(--space-sm);
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #ddccb0;
+}
+
+.track span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: #927143;
+  transform: translateX(70%);
+}
+
+.status {
+  font-size: var(--font-size-body);
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track span { animation: sweep 1.45s ease-in-out 3; }
+}
+
+@keyframes sweep {
+  from { transform: translateX(-105%); }
+  to { transform: translateX(245%); }
+}

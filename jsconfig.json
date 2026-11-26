@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@cms/runtime": ["./cms/server/local.mjs"],
+      "@/*": [
+        "./src/*"
+      ]
+    }
+  }
+}
