@@ -15,7 +15,7 @@ import { builtInChatPhotos } from "../features/showroom/chatPhotos";
 
 export const baseMetadata = {
   metadataBase: new URL(siteOrigin),
-  title: { default: "KD Home Design", template: "%s · KD Home Design" },
+  title: { default: "KD Living Design", template: "%s · KD Living Design" },
   icons: {icon: "/assets/kd-monogram-144.png"},
 };
 

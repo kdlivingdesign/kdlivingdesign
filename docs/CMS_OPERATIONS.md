@@ -1,4 +1,4 @@
-# KD Home Design CMS
+# KD Living Design CMS
 
 Open `/cms/` on the private website or local Next.js server. The Thai and English storefronts share one catalog. Staff can switch the CMS language independently of the storefront.
 

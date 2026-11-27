@@ -19,7 +19,7 @@ function searchData(siteUrl, vercelEnv = "production") {
 
 test("private previews do not invite indexing or appear in sitemaps", () => {
   for (const [siteUrl, environment] of [
-    [""], ["kd-home-design-champagne.axialsole32.chatgpt.site"], ["http://localhost:3000"], ["https://catalog.example", "preview"],
+    ["", "development"], ["kd-home-design-champagne.axialsole32.chatgpt.site"], ["http://localhost:3000"], ["https://catalog.example", "preview"],
   ]) {
     const { pages, robots, sitemap } = searchData(siteUrl, environment);
     assert.ok(pages.every(page => !page.robots.index && !page.robots.googleBot.index));
@@ -48,4 +48,20 @@ test("public pages have reciprocal language URLs and use the configured origin t
     for (const address of [url, th, en, ...images]) assert.equal(new URL(address).origin, origin);
   }
   assert.deepEqual(pages[0].alternates.languages, { th: origin + "/", en: origin + "/en/", "x-default": origin + "/" });
+});
+
+test("Vercel production without a custom origin publishes the bilingual social card on the public domain", () => {
+  const origin = "https://kdlivingdesign.com";
+  const { pages, robots } = searchData("");
+  for (const [index, route] of ["/", "/en/"].entries()) {
+    const { openGraph, twitter } = pages[index];
+    const url = origin + "/assets/kd-living-design-og.jpg";
+    assert.equal(openGraph.url, origin + route);
+    assert.equal(openGraph.images[0].url, url);
+    assert.equal(openGraph.images[0].width, 1200);
+    assert.equal(openGraph.images[0].height, 630);
+    assert.ok(openGraph.images[0].alt);
+    assert.equal(twitter.images[0].url, url);
+  }
+  assert.equal(robots.sitemap, origin + "/sitemap.xml");
 });

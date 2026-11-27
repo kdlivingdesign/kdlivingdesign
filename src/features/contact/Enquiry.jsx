@@ -139,7 +139,7 @@ function EnquiryDesk({ lang, product, sku, variantLabel, selection, projectLink,
     ? [...availableTopics, generalTopic] : availableTopics;
   const recipient = email && email.url.split(/[?#]/, 1)[0];
   const topic = visibleTopics.find(entry => entry.id === selectedTopic) || generalTopic;
-  const subject = [t(...topic.label), sku, "KD Home Design"].filter(Boolean).join(" · ");
+  const subject = [t(...topic.label), sku, "KD Living Design"].filter(Boolean).join(" · ");
   const emailQuery = reviewing && new URLSearchParams({subject, body: draft.replace(/\r\n|\r|\n/g, "\r\n")}).toString().replaceAll("+", "%20");
   const emailLink = recipient && draft?.trim() ? `${recipient}?${emailQuery}` : undefined;
 
@@ -212,7 +212,7 @@ function EnquiryDesk({ lang, product, sku, variantLabel, selection, projectLink,
 
   function composeMessage(topicId, values, message) {
     const topic = visibleTopics.find(entry => entry.id === topicId) || generalTopic;
-    const lines = [t("Hello KD Home Design,", "สวัสดี KD Home Design"), t(...topic.message)];
+    const lines = [t("Hello KD Living Design,", "สวัสดี KD Living Design"), t(...topic.message)];
     if (product) {
       const productLabel = lang === "th" ? product.typeTh + " " + product.name : product.name;
       lines.push([t("Product", "สินค้า"), productLabel, variantLabel, sku].filter(Boolean).join(" · "));

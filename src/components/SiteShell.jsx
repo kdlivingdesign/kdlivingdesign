@@ -20,7 +20,7 @@ function MainNavLink({ href, openAtTop, onNavigate, ...props }) {
 
 function Brand({ lang, openAtTop }) {
   return <MainNavLink className="brand" href={href(lang, "home")} openAtTop={openAtTop}
-    aria-label={`KD Home Design — ${tr(lang, ...pageNames.home)}`}>
+    aria-label={`KD Living Design — ${tr(lang, ...pageNames.home)}`}>
     <img src={asset("kd-monogram-144.png")} width="43" height="41" alt="" />
   </MainNavLink>;
 }

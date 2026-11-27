@@ -6,14 +6,15 @@ import { productSearchName } from "./productNames.js";
 
 const previewHost = "kd-home-design-champagne.axialsole32.chatgpt.site";
 const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-const address = configuredUrl || previewHost;
+const publicAddress = configuredUrl || (process.env.VERCEL_ENV === "production" ? "https://kdlivingdesign.com" : "");
+const address = publicAddress || previewHost;
 const parsedUrl = new URL(address.includes("://") ? address : "https://" + address);
 if (!["https:", "http:"].includes(parsedUrl.protocol) || parsedUrl.username || parsedUrl.password) {
   throw new Error("NEXT_PUBLIC_SITE_URL must be an HTTP or HTTPS website address without credentials.");
 }
 export const siteOrigin = parsedUrl.origin;
 const host = parsedUrl.hostname.toLowerCase().replace(/\.$/, "");
-export const siteIndexable = Boolean(configuredUrl) && host !== previewHost &&
+export const siteIndexable = Boolean(publicAddress) && host !== previewHost &&
   !/(^|\.)localhost$|^127\.|^\[::1\]$/.test(host) &&
   process.env.NODE_ENV !== "development" && process.env.VERCEL_ENV !== "preview";
 export const absoluteUrl = path => new URL(path, siteOrigin).href;
@@ -21,7 +22,7 @@ export function languageAlternates(page, params) {
   const th = absoluteUrl(href("th", page, params));
   return { th, en: absoluteUrl(href("en", page, params)), "x-default": th };
 }
-export const businessName = "KD Home Design";
+export const businessName = "KD Living Design";
 const businessId = absoluteUrl("/#business");
 
 const serviceRegions = [

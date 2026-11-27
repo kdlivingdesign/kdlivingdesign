@@ -1,11 +1,11 @@
 import { href, money, tr } from "./site.js";
-import { languageAlternates, siteIndexable } from "./seo.js";
+import { absoluteUrl, languageAlternates, siteIndexable } from "./seo.js";
 import { productSearchName } from "./productNames.js";
 import { packPriceLabel, widthInCentimetres } from "./products.js";
 import { pageSeo } from "../../cms/server/page-seo.mjs";
 
 const pageImages = {
-  home: ["/assets/limestone-living.jpg", "Living room design in wood and stone", "แบบห้องนั่งเล่นโทนไม้และหิน"],
+  home: ["/assets/kd-living-design-og.jpg", "KD Living Design living room concept with a cream sofa and oak built-ins", "ภาพแนวคิดห้องนั่งเล่น KD Living Design พร้อมโซฟาสีครีมและงานบิวท์อินไม้โอ๊ก"],
   about: ["/assets/material-study.jpg", "Fabric, wood and stone samples", "ตัวอย่างผ้า ไม้ และหิน"],
   products: ["/assets/films/showroom-cream-living.jpg", "Sofas and dining furniture", "โซฟาและเฟอร์นิเจอร์ห้องอาหาร"],
   projects: ["/assets/films/builtin-cover.jpg", "Built-in shelving and wall panels", "ชั้นวางและผนังบิวท์อิน"],
@@ -44,6 +44,10 @@ export function pageMetadata(lang, page, item, legacyLocale = false) {
   const [image, altEn, altTh] = product
     ? [product.image, product.name, productSearchName("th", product)]
     : room?.image ?? pageImages[page];
+  const cardImage = { url: absoluteUrl(image), alt: tr(lang, altEn, altTh) };
+  const openGraphImage = page === "home"
+    ? { ...cardImage, width: 1200, height: 630, type: "image/jpeg" }
+    : cardImage;
   const index = siteIndexable && !(legacyLocale && lang === "th");
   return {
     title,
@@ -53,16 +57,16 @@ export function pageMetadata(lang, page, item, legacyLocale = false) {
       languages: languageAlternates(page, params),
     },
     openGraph: {
-      title: title + " · KD Home Design",
+      title: title + " · KD Living Design",
       description,
-      url: canonical,
-      siteName: "KD Home Design",
+      url: absoluteUrl(canonical),
+      siteName: "KD Living Design",
       locale: lang === "th" ? "th_TH" : "en_TH",
       alternateLocale: lang === "th" ? "en_TH" : "th_TH",
       type: "website",
-      images: [{ url: image, alt: tr(lang, altEn, altTh) }],
+      images: [openGraphImage],
     },
-    twitter: { card: "summary_large_image", title: title + " · KD Home Design", description, images: [{ url: image, alt: tr(lang, altEn, altTh) }] },
+    twitter: { card: "summary_large_image", title: title + " · KD Living Design", description, images: [cardImage] },
     robots: { index, follow: true, googleBot: { index, follow: true, "max-image-preview": "large" } },
   };
 }

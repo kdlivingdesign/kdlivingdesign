@@ -59,7 +59,7 @@ function PageLoading({ message }) {
           <img src={asset("kd-monogram-144.png")} srcSet={asset("kd-monogram-144.png") + " 2x, " + asset("kd-monogram-216.webp") + " 3x"} width="72" height="72" alt="" />
         </div>
         <div className={styles.brand} lang="en">
-          <strong>KD Home</strong>
+          <strong>KD Living</strong>
           <span>Design</span>
         </div>
         <div className={styles.track} aria-hidden="true"><span /></div>

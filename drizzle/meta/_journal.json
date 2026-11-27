@@ -29,6 +29,13 @@
       "when": 1790000000003,
       "tag": "0003_regional_service_area",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1790000000004,
+      "tag": "0004_living_design_brand",
+      "breakpoints": true
     }
   ]
 }

@@ -231,7 +231,7 @@ function ChatSession({ lang, route, productId, variant, products, contacts, stud
         <header className={styles.header}>
           <img className={styles.mark} src={asset("kd-monogram-144.png")} alt="" width="44" height="44" />
           <div className={styles.identity}>
-            <h2 id="showroom-chat-title" lang="en">KD Home Design</h2>
+            <h2 id="showroom-chat-title" lang="en">KD Living Design</h2>
             <p className={styles.subtitle}>{t("Automated chat", "แชตอัตโนมัติ")}</p>
           </div>
           <div className={styles.actions}>

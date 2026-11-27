@@ -3,7 +3,7 @@ export const showroomEmail = "kdmy.service2025@gmail.com";
 export const showroomCoordinates = { latitude: 16.5547953, longitude: 102.0694461 };
 export const showroomCompany = { en: "KD. MY SERVICE CO., LTD.", th: "บริษัท เคดี. ไมน์ เซอร์วิส จำกัด" };
 export const showroomTaxId = "0405566003628";
-export const facebookPageName = "KD home Service";
+export const facebookPageName = "KD Living Design";
 export const facebookPageUrl = "https://www.facebook.com/profile.php?id=61584665499701";
 export const facebookSearchUrl = "https://www.facebook.com/search/pages/?q=" + encodeURIComponent(facebookPageName);
 

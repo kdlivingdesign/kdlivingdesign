@@ -66,7 +66,7 @@ export const seeds = {
     ),
     page(
       "about",
-      bi("About KD Home Design", "เกี่ยวกับ KD Home Design"),
+      bi("About KD Living Design", "เกี่ยวกับ KD Living Design"),
       bi(
         "We sell furniture through this website and our Facebook page. Our head office is in Bangkok. We serve Northern Thailand and Isan from our stock and distribution hub in Khon Kaen city.",
         "เราขายเฟอร์นิเจอร์ผ่านเว็บไซต์และเพจ Facebook สำนักงานใหญ่อยู่ที่กรุงเทพฯ ส่วนสินค้าอยู่ในตัวเมืองขอนแก่น ขอนแก่นเป็นศูนย์กระจายสินค้าของเราสำหรับภาคเหนือและอีสาน",
@@ -84,7 +84,7 @@ export const seeds = {
     ),
     page(
       "contact",
-      bi("Contact KD Home Design", "ติดต่อ KD Home Design"),
+      bi("Contact KD Living Design", "ติดต่อ KD Living Design"),
       bi(
         "Send the model and your postcode to check stock in Khon Kaen city, the current price and delivery to your address.",
         "แจ้งรุ่นและรหัสไปรษณีย์ เพื่อเช็กสต็อกในตัวเมืองขอนแก่น ราคาปัจจุบัน และค่าจัดส่งถึงบ้าน",

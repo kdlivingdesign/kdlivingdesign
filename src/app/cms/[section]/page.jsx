@@ -11,7 +11,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { section } = await params;
-  return { title: sections[section]?.en + " · KD Home Design CMS" };
+  return { title: sections[section]?.en + " · KD Living Design CMS" };
 }
 
 export default async function CmsSectionPage({ params }) {

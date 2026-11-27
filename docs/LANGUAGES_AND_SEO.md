@@ -20,7 +20,7 @@ consistent with visible content.
 Write useful, factual content with clear headings and direct answers.
 Avoid keyword stuffing, invented claims, and ranking promises.
 
-## KD Home Design launch
+## KD Living Design launch
 
 Set `NEXT_PUBLIC_SITE_URL` to the confirmed public origin before running `npm run build:site`.
 Once hosting is public, check that signed-out requests to `/`, `/en/`, `/robots.txt`, and `/sitemap.xml` return HTTP 200. Verify that each canonical page permits indexing, names its own URL as canonical, and links to its Thai and English equivalents. Legacy `/th/` URLs should retain `noindex`.

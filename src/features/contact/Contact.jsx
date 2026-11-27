@@ -20,7 +20,7 @@ export default function Contact({ lang, copy, channels, products, studies }) {
           alt={t("Cream sofas and dining furniture in the showroom", "โซฟาสีครีมและโต๊ะอาหารในโชว์รูม")} />
       </figure>
       <div className="invitation-note">
-        <h1>{copy?.title?.[lang] || t("Contact KD Home Design", "ติดต่อ KD Home Design")}</h1>
+        <h1>{copy?.title?.[lang] || t("Contact KD Living Design", "ติดต่อ KD Living Design")}</h1>
         {copy?.intro?.[lang] && <p className="lead">{copy.intro[lang]}</p>}
         <div className={styles.heroActions}>
           {options.length > 0 && <a className="button" href="#consultation"><Icon name="message" size={18} />{form ? t("Ask the showroom", "สอบถามโชว์รูม") : t("Contact options", "ดูช่องทางติดต่อ")}</a>}
@@ -36,7 +36,7 @@ export default function Contact({ lang, copy, channels, products, studies }) {
       {!options.length && <p>{t("Contact details are being updated.", "กำลังอัปเดตช่องทางติดต่อ")}</p>}
     </section>
     <section className="invitation-visit">
-      <video controls playsInline preload="none" poster={asset("films/showroom-cover.jpg")} aria-label={t("KD Home showroom video", "วิดีโอโชว์รูม KD Home")}>
+      <video controls playsInline preload="none" poster={asset("films/showroom-cover.jpg")} aria-label={t("KD Living Design showroom video", "วิดีโอโชว์รูม KD Living Design")}>
         <source src={asset("films/showroom-film.mp4")} type="video/mp4" />
         <a href={asset("films/showroom-film.mp4")}>{t("Watch the showroom video", "ดูวิดีโอโชว์รูม")}</a>
       </video>

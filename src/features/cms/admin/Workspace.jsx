@@ -114,7 +114,7 @@ export default function Workspace({ section }) {
           )}
           <a className="cms-brand" href="/cms/">
             <img src="/assets/kd-monogram-144.png" width="39" height="39" alt="" />
-            <span>KD Home Design</span>
+            <span>KD Living Design</span>
           </a>
           <span className="cms-top-separator" aria-hidden="true" />
           <span className="cms-workspace-label">{t("จัดการเว็บไซต์", "Content studio")}</span>

@@ -16,8 +16,8 @@ export const pageSeo = {
       en: "Our Khon Kaen furniture hub and Bangkok head office",
     },
     seoDescription: {
-      th: "KD Home Design ให้บริการในภาคเหนือและอีสาน โดยมีศูนย์กระจายสินค้าอยู่ในตัวเมืองขอนแก่น และสำนักงานใหญ่ที่กรุงเทพฯ",
-      en: "KD Home Design serves Northern Thailand and Isan from its furniture hub in Khon Kaen city. Our head office is in Bangkok.",
+      th: "KD Living Design ให้บริการในภาคเหนือและอีสาน โดยมีศูนย์กระจายสินค้าอยู่ในตัวเมืองขอนแก่น และสำนักงานใหญ่ที่กรุงเทพฯ",
+      en: "KD Living Design serves Northern Thailand and Isan from its furniture hub in Khon Kaen city. Our head office is in Bangkok.",
     },
   },
   products: {
@@ -37,7 +37,7 @@ export const pageSeo = {
     },
     seoDescription: {
       th: "ดูตัวอย่างห้องนั่งเล่น ห้องอาหาร ห้องนอน และงานบิวท์อิน เลือกรูปที่ชอบเพื่อปรึกษางานบิวท์อินสำหรับบ้านในภาคเหนือและอีสาน",
-      en: "See living rooms, dining rooms and bedrooms from the KD Home Design gallery. Choose a photo to discuss built-ins for your home in Northern Thailand or Isan.",
+      en: "See living rooms, dining rooms and bedrooms from the KD Living Design gallery. Choose a photo to discuss built-ins for your home in Northern Thailand or Isan.",
     },
   },
   contact: {
