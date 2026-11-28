@@ -36,6 +36,13 @@
       "when": 1790000000004,
       "tag": "0004_living_design_brand",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1790000000005,
+      "tag": "0005_contact_map",
+      "breakpoints": true
     }
   ]
 }

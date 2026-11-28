@@ -45,7 +45,7 @@ export default function Contact({ lang, copy, channels, products, studies }) {
           <h2>{item.label}</h2>
           {item.detail && <address className="showroom-address">{item.detail}</address>}
           <p>{t("Confirm the meeting place before visiting.", "นัดเวลาและยืนยันสถานที่ก่อนเดินทาง")}</p>
-          <a className="button outline" href={item.url}><Icon name="pin" size={18}/>{t("Get directions", "ดูเส้นทาง")}</a>
+          <a className="button outline" href={item.url}><Icon name="pin" size={18}/>{t("Open map", "เปิดแผนที่")}</a>
         </div>)}
         <div className="visit-links">
           <a className="invitation-poster" href={asset("kdlivingdesign-poster.jpg")} target="_blank" rel="noopener"><Icon name="book" size={17} />{t("View showroom poster", "ดูโปสเตอร์โชว์รูม")}</a>
