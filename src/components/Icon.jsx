@@ -1,9 +1,9 @@
 const suppliedIcons = {
-  email: "/icons/Email.svg",
-  facebook: "/icons/Facebook.svg",
+  email: "/icons/Email.svg?palette=gold",
+  facebook: "/icons/Facebook.svg?palette=gold",
   line: "/icons/LINE.svg",
-  phone: "/icons/Phone.svg",
-  pin: "/icons/Location.svg",
+  phone: "/icons/Phone.svg?palette=gold",
+  pin: "/icons/Location.svg?palette=gold",
 };
 
 const drawings = {

@@ -7,7 +7,6 @@ export const facebookPageName = "KD Living Design";
 export const facebookPageUrl = "https://www.facebook.com/profile.php?id=61584665499701";
 export const facebookSearchUrl = "https://www.facebook.com/search/pages/?q=" + encodeURIComponent(facebookPageName);
 
-const pin = showroomCoordinates.latitude + "," + showroomCoordinates.longitude;
 export const directionsUrl = "https://maps.app.goo.gl/JCdVc6zXvgQwNCWj8";
 
 export function showroomAddress(lang) {
@@ -17,6 +16,10 @@ export function showroomAddress(lang) {
 }
 
 export function showroomMapEmbed(lang) {
-  const params = new URLSearchParams({ q: pin, z: "17", hl: lang, output: "embed" });
-  return "https://maps.google.com/maps?" + params;
+  const { latitude, longitude } = showroomCoordinates;
+  const bounds = [longitude - 0.004, latitude - 0.002, longitude + 0.004, latitude + 0.002];
+  const params = new URLSearchParams({
+    bbox: bounds.join(","), layer: "mapnik", marker: `${latitude},${longitude}`, locale: lang,
+  });
+  return "https://www.openstreetmap.org/export/embed.html?" + params;
 }

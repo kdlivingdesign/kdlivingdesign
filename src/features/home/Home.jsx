@@ -3,7 +3,7 @@ import Icon from "../../components/Icon";
 import { asset, href, tr } from "../../lib/site";
 import HeroSlides from "./HeroSlides";
 import {
-  directionsUrl, facebookPageName, facebookPageUrl, facebookSearchUrl, showroomAddress, showroomMapEmbed,
+  directionsUrl, facebookPageName, facebookPageUrl, facebookSearchUrl, showroomCompany, showroomMapEmbed,
 } from "../../lib/showroomContact";
 import ProductCard from "../collection/ProductCard";
 import { contactChannels, consultationLink, enquiryEmail } from "../contact/channels";
@@ -23,6 +23,7 @@ const showroomSrcSet = [384, 768, 1280].map(width => `${showroomImage}-${width}.
 export default function Home({ lang,copy,products,slides,channels }) {
   const social=channels.find(c=>c.type==="facebook"&&c.enabled);
   const map=channels.find(c=>c.type==="map"&&c.enabled);
+  const isShowroomMap = map?.url === directionsUrl;
   const contacts = contactChannels(lang, channels);
   const hasEmailEnquiry = consultationLink(lang, contacts).draft && enquiryEmail(contacts);
   const t = (en, th) => tr(lang, en, th);
@@ -70,12 +71,13 @@ export default function Home({ lang,copy,products,slides,channels }) {
         </article>}
         {map && <div className="find-us-card">
           <div className="find-us-info">
-            <h2><a href={map.url} target="_blank" rel="noopener noreferrer">
-              <Icon name="pin" size={22} /><span>{t("Contact address", "ที่อยู่ติดต่อ")}</span>
-            </a></h2>
+            <h2>{isShowroomMap ? showroomCompany[lang] : map.label[lang]}</h2>
             <address>{map.detail[lang]}</address>
+            <a className="text-link" href={map.url} target="_blank" rel="noopener noreferrer">
+              <Icon name="pin" size={22} /><span>{isShowroomMap ? t("Open in Google Maps", "เปิดใน Google Maps") : t("Open map", "เปิดแผนที่")}</span>
+            </a>
           </div>
-          {map.url===directionsUrl && <iframe className="find-us-media find-us-map"
+          {isShowroomMap && <iframe className="find-us-media find-us-map"
             title={t("Map of our Chum Phae contact address", "แผนที่ที่อยู่ติดต่อในอำเภอชุมแพ")}
             src={showroomMapEmbed(lang)} loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />}
         </div>}
@@ -96,10 +98,10 @@ export default function Home({ lang,copy,products,slides,channels }) {
         </details>
         <details><summary>{t("How do I check a price?", "เช็กราคาสินค้าได้อย่างไร?")}</summary>
           <p>{hasEmailEnquiry
-            ? t("Each product page shows the catalog price. Select “Check price and stock” to draft an email with the model code. Review it in your email app before sending.",
-              "หน้าสินค้าแสดงราคาในแคตตาล็อก กด “เช็กราคาและสต็อก” เพื่อร่างอีเมลพร้อมรหัสรุ่น แล้วตรวจทานในแอปอีเมลก่อนส่ง")
-            : t("Each product page shows the catalog price. Select “Check price and stock” to ask our team for the current price.",
-              "หน้าสินค้าแสดงราคาในแคตตาล็อก กด “เช็กราคาและสต็อก” เพื่อสอบถามราคาปัจจุบัน")}</p>
+            ? t("Each product page shows the catalog price. Choose “Ask about price and stock” to open the enquiry form with your model selected. To email the showroom, choose “Open email draft” and review your message before sending.",
+              "หน้าสินค้าแสดงราคาในแคตตาล็อก กด “สอบถามราคาและสต็อก” เพื่อเปิดแบบฟอร์มพร้อมรุ่นที่เลือก หากต้องการส่งอีเมล ให้กด “เปิดอีเมลฉบับร่าง” แล้วตรวจข้อความก่อนส่ง")
+            : t("Each product page shows the catalog price. Choose “Ask about price and stock” to contact the showroom for the current price.",
+              "หน้าสินค้าแสดงราคาในแคตตาล็อก กด “สอบถามราคาและสต็อก” เพื่อติดต่อโชว์รูมและเช็กราคาปัจจุบัน")}</p>
         </details>
         <details><summary>{t("What should I bring to the showroom?", "ไปโชว์รูมควรเตรียมอะไรบ้าง?")}</summary>
           <p>{t("Bring a room photo, measurements or a floor plan. Tell us your budget and the style you like. Call ahead to arrange a visit.","เตรียมรูปห้อง ขนาดห้อง หรือแปลนบ้าน บอกงบและแบบที่ชอบ โทรนัดก่อนเข้าชม")}</p>

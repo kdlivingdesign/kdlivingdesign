@@ -19,6 +19,7 @@ export default function HeroSlides({ lang, slides }) {
   const [reduced, setReduced] = useState(true);
   const [feedback, setFeedback] = useState("");
   const [failed, setFailed] = useState(() => new Set());
+  const [retryCounts, setRetryCounts] = useState({});
   const region = useRef(null);
   const pointer = useRef(null);
   const images = useRef(new Map());
@@ -129,12 +130,15 @@ export default function HeroSlides({ lang, slides }) {
   function select(i) {
     const slide = slides[(i + count) % count];
     setFeedback("");
-    if (failed.has(slide.image))
+    if (failed.has(slide.image)) {
+      // Remount this picture even when retrying the banner already on screen.
+      setRetryCounts((prior) => ({ ...prior, [slide.image]: (prior[slide.image] || 0) + 1 }));
       setFailed((prior) => {
         const next = new Set(prior);
         next.delete(slide.image);
         return next;
       });
+    }
     setTarget(slide.id === active.id ? null : { id: slide.id, show: true, auto: false });
   }
   function failedImage(slide) {
@@ -143,7 +147,8 @@ export default function HeroSlides({ lang, slides }) {
     setTarget(null);
     setReady(null);
     setFeedback(
-      t("This photo could not load. Select it to try again.", "โหลดภาพไม่ได้ เลือกภาพเพื่อลองอีกครั้ง"),
+      count === 1 ? t("This photo could not load.", "โหลดภาพไม่ได้")
+        : t("This photo could not load. Select it to try again.", "โหลดภาพไม่ได้ เลือกภาพเพื่อลองอีกครั้ง"),
     );
   }
   function release(event) {
@@ -195,7 +200,7 @@ export default function HeroSlides({ lang, slides }) {
           const isCurrent = s.id === active.id;
           const base = bannerImage.test(s.image) ? s.image.slice(0, -"-1920.webp".length) : null;
           return (
-            <picture key={s.id + "/" + s.image}>
+            <picture key={s.id + "/" + s.image + "/" + (retryCounts[s.image] || 0)}>
               {base && <source media="(max-width: 760px)" srcSet={candidates(base + "-mobile", [480, 960])} sizes="100vw" />}
               <img
                 src={s.image}
@@ -242,9 +247,12 @@ export default function HeroSlides({ lang, slides }) {
         </div>
       )}
       {feedback && (
-        <p className={styles.feedback} role="status">
-          {feedback}
-        </p>
+        <div className={styles.feedback}>
+          <p role="status">{feedback}</p>
+          {count === 1 && <button type="button" className="button outline" onClick={() => select(index)}>
+            {t("Retry photo", "ลองโหลดภาพอีกครั้ง")}
+          </button>}
+        </div>
       )}
     </section>
   );

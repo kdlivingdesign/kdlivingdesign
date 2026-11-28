@@ -45,7 +45,7 @@ function ChatSession({ lang, route, productId, variant, products, contacts, stud
   const lineDestination = samePageLineId ? "#showroom-line" : line?.url;
   const lineInfo = lineContactDetails(line);
   const lineLabel = lineInfo.direct ? t("Chat on LINE", "แชตทาง LINE")
-    : lineInfo.link ? t("Open LINE", "เปิด LINE") : t("View LINE ID", "ดู LINE ID");
+    : lineInfo.link ? t("Open LINE", "เปิด LINE") : "LINE";
   const lineContent = <><Icon name="line" size={22} /><span>{lineLabel}</span></>;
   const starters = [
     ...(productId ? [{ icon: "ruler", label: t("What size is it?", "รุ่นนี้ขนาดเท่าไร?") }] : []),

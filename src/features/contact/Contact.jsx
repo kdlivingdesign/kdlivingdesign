@@ -11,7 +11,8 @@ export default function Contact({ lang, copy, channels, products, studies }) {
   const options = contactChannels(lang, channels);
   const maps = options.filter(item => item.type === "map");
   const form = consultationLink(lang, options).draft;
-  const methods = options.filter(item => item.type !== "map");
+  const methods = options.filter(item => item.type !== "map" && !consultationLink(lang, [item]).draft);
+  const mapOnly = !form && !methods.length && maps.length > 0;
 
   return <>
     <section className="invitation-hero">
@@ -23,25 +24,26 @@ export default function Contact({ lang, copy, channels, products, studies }) {
         <h1>{copy?.title?.[lang] || t("Contact KD Living Design", "ติดต่อ KD Living Design")}</h1>
         {copy?.intro?.[lang] && <p className="lead">{copy.intro[lang]}</p>}
         <div className={styles.heroActions}>
-          {options.length > 0 && <a className="button" href="#consultation"><Icon name="message" size={18} />{form ? t("Ask the showroom", "สอบถามโชว์รูม") : t("Contact options", "ดูช่องทางติดต่อ")}</a>}
+          {options.length > 0 && <a className="button" href={mapOnly ? "#contact-map" : "#consultation"}><Icon name={mapOnly ? "pin" : "message"} size={18} />{form ? t("Ask the showroom", "สอบถามโชว์รูม") : t("Contact options", "ดูช่องทางติดต่อ")}</a>}
           <Link className="text-link" href={href(lang, "delivery")}>{t("Check delivery details", "ดูรายละเอียดการจัดส่ง")}</Link>
         </div>
       </div>
     </section>
-    <section id={form ? "contact-methods" : "consultation"} className={styles.methods} aria-label={t("Contact options", "ช่องทางติดต่อ")}>
+    {(methods.length > 0 || (!form && !mapOnly)) && <section id={form ? "contact-methods" : "consultation"} className={styles.methods} aria-label={t("Contact options", "ช่องทางติดต่อ")}>
       {methods.map(item => item.type === "line" ? <LineContact key={item.id} lang={lang} item={item} anchor={item.id === options.find(channel => channel.type === "line")?.id}/>
         : <a className={styles.method} href={item.url} key={item.id}>
-          <Icon name={item.icon} size={24}/><span><strong>{item.label}</strong>{item.detail && <small>{item.detail}</small>}</span>
+          <span className={styles.methodTitle}><Icon name={item.icon} size={24}/><strong>{item.label}</strong></span>
+          {item.detail && <small className={styles.methodDetail}>{item.detail}</small>}
         </a>)}
       {!options.length && <p>{t("Contact details are being updated.", "กำลังอัปเดตช่องทางติดต่อ")}</p>}
-    </section>
+    </section>}
     <section className="invitation-visit">
       <video controls playsInline preload="none" poster={asset("films/showroom-cover.jpg")} aria-label={t("KD Living Design showroom video", "วิดีโอโชว์รูม KD Living Design")}>
         <source src={asset("films/showroom-film.mp4")} type="video/mp4" />
         <a href={asset("films/showroom-film.mp4")}>{t("Watch the showroom video", "ดูวิดีโอโชว์รูม")}</a>
       </video>
       <div>
-        {maps.map(item => <div key={item.id}>
+        {maps.map((item, index) => <div key={item.id} id={index === 0 ? "contact-map" : undefined}>
           <h2>{item.label}</h2>
           {item.detail && <address className="showroom-address">{item.detail}</address>}
           <p>{t("Confirm the meeting place before visiting.", "นัดเวลาและยืนยันสถานที่ก่อนเดินทาง")}</p>

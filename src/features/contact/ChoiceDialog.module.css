@@ -1,0 +1,146 @@
+.field {
+  display: grid;
+  align-content: end;
+  gap: .25rem;
+  min-width: 0;
+}
+
+.trigger,
+.option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: var(--control-target);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.trigger svg,
+.option svg {
+  color: var(--gold);
+}
+
+.trigger:has(> .thumbnail),
+.option:has(> .thumbnail) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.thumbnail {
+  width: 4rem;
+  height: 3rem;
+  object-fit: cover;
+  background: var(--linen);
+}
+
+.dialog {
+  width: min(34rem, calc(100% - var(--space-xl)));
+  max-height: min(36rem, calc(100vh - var(--space-xl)));
+  max-height: min(36rem, calc(100dvh - var(--space-xl)));
+  padding: 0;
+  border: 1px solid var(--light-gold);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 .75rem 2.5rem rgb(54 53 46 / 22%);
+}
+
+.dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+}
+
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}
+
+.dialog::backdrop {
+  background: rgb(54 53 46 / 58%);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--line);
+  background: var(--linen);
+}
+
+.header h2 {
+  font: 600 var(--font-size-lead) / 1.4 var(--sans);
+  letter-spacing: normal;
+}
+
+.close,
+.apply {
+  min-height: var(--control-target);
+  padding-inline: var(--space-sm);
+  border: 1px solid var(--light-gold);
+  background: var(--paper);
+}
+
+.close {
+  flex: none;
+}
+
+.content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-md);
+}
+
+.options {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option[aria-current="true"],
+.apply {
+  border-color: var(--light-gold);
+  background: var(--linen);
+  font-weight: 600;
+}
+
+.custom {
+  display: grid;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+
+.custom input {
+  min-width: 0;
+  min-height: var(--control-target);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.apply {
+  justify-self: start;
+}
+
+.apply:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .trigger:hover,
+  .option:hover,
+  .close:hover,
+  .apply:not(:disabled):hover {
+    border-color: var(--gold);
+    background: var(--linen);
+  }
+}
