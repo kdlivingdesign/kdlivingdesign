@@ -3,6 +3,7 @@ import { directionsUrl, showroomCompany, showroomCoordinates, showroomTaxId } fr
 import { contactChannels } from "../features/contact/channels.js";
 import { rooms } from "./products.js";
 import { productSearchName } from "./productNames.js";
+import { productAvailability } from "./productAvailability.js";
 
 const previewHost = "kd-home-design-champagne.axialsole32.chatgpt.site";
 const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -89,12 +90,35 @@ export function websiteStructuredData(lang, configuredChannels) {
   };
 }
 
+// The CMS product type identifies the item more precisely than its room does.
+const googleCategoryByType = new Map([
+  ["โซฟา", "460"],
+  ["โต๊ะกลาง", "1395"],
+  ["โต๊ะอาหาร", "4355"],
+  ["เตียง", "505764"],
+  ["เก้าอี้เดี่ยว", "443"],
+  ["สตูล", "1463"],
+  ["ตู้ข้างเตียง", "462"],
+  ["โต๊ะข้างเตียง", "462"],
+  ["เก้าอี้อาหาร", "5886"],
+  ["โต๊ะวางต้นไม้", "6428"],
+  ["ตู้วางทีวี", "457"],
+  ["ตู้รองเท้า", "5938"],
+]);
+
 export function productStructuredData(lang, product) {
   const url = absoluteUrl(href(lang, "product", { id: product.id }));
   const name = productSearchName(lang, product);
   const image = product.gallery.map(absoluteUrl);
-  const offer = (price, offerUrl) => ({
-    "@type": "Offer", price, priceCurrency: "THB", url: offerUrl, seller: { "@id": businessId },
+  const code = googleCategoryByType.get(product.typeTh?.trim());
+  const category = code ? {
+    "@type": "CategoryCode",
+    inCodeSet: "https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt",
+    codeValue: code,
+  } : undefined;
+  const offer = (item, offerUrl) => ({
+    "@type": "Offer", price: item.price, priceCurrency: "THB", url: offerUrl, seller: { "@id": businessId },
+    availability: productAvailability(item, lang)?.url,
   });
   const identity = product.variants?.length ? {
     "@type": "ProductGroup",
@@ -105,12 +129,12 @@ export function productStructuredData(lang, product) {
       const size = tr(lang, variant.label, variant.labelTh);
       return {
         "@type": "Product", "@id": variantUrl + "#product", name: name + " – " + size, sku: variant.sku, size, image,
-        description: tr(lang, variant.dimensions, variant.dimensionsTh), url: variantUrl,
-        offers: offer(variant.price, variantUrl),
+        description: tr(lang, variant.dimensions, variant.dimensionsTh), url: variantUrl, category,
+        offers: offer(variant, variantUrl),
       };
     }),
   } : {
-    "@type": "Product", sku: product.sku, offers: offer(product.price, url),
+    "@type": "Product", sku: product.sku, offers: offer(product, url),
     size: tr(lang, product.dimensions, product.dimensionsTh),
   };
   return {
@@ -119,7 +143,7 @@ export function productStructuredData(lang, product) {
       {
         ...identity, "@id": url + "#product", name, ...(lang === "th" && { alternateName: product.name }),
         description: tr(lang, product.description, product.th), image,
-        category: rooms[product.category][lang], material: tr(lang, product.material, product.materialTh),
+        category, material: tr(lang, product.material, product.materialTh),
         brand: { "@type": "Brand", name: "QUANU" }, url,
       },
       {

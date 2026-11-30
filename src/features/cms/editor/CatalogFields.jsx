@@ -3,6 +3,7 @@
 import { Bilingual, Field, ImageField, OrderButtons, Pair, SpecificationFields, moved } from "./fields";
 import styles from "./editor.module.css";
 import { sheetNumbers } from "../../../../cms/server/content-validation.mjs";
+import { availabilityOptions } from "../../../lib/productAvailability";
 
 export function blankProduct(id) {
   return {
@@ -104,6 +105,19 @@ function GalleryFields({ data: p, change, stage, t }) {
     </details>
   );
 }
+function AvailabilityField({ value, change, t }) {
+  return (
+    <Field
+      label={t("Stock status", "สถานะสต็อก")}
+      value={value}
+      change={next => change(next || undefined)}
+      options={[
+        ["", t("Unconfirmed", "ยังไม่ยืนยัน")],
+        ...availabilityOptions.map(option => [option.code, t(option.en, option.th)]),
+      ]}
+    />
+  );
+}
 function Variants({ data: p, change, t }) {
   const variants = p.variants ?? [];
   const update = (i, patch) =>
@@ -125,7 +139,7 @@ function Variants({ data: p, change, t }) {
             required
           />
           <div className={styles.pair}>
-            <Field label="SKU" value={v.sku} change={(next) => update(i, { sku: next })} required />
+            <Field label="SKU" value={v.sku} change={(next) => update(i, { sku: next, availability: undefined })} required />
             <Field
               label={t("Price (THB)", "ราคา (บาท)")}
               type="number"
@@ -136,6 +150,7 @@ function Variants({ data: p, change, t }) {
               required
             />
           </div>
+          <AvailabilityField value={v.availability} change={availability => update(i, { availability })} t={t} />
           <Combo
             t={t}
             label={t("Dimensions", "ขนาด")}
@@ -158,6 +173,7 @@ function Variants({ data: p, change, t }) {
         type="button"
         onClick={() =>
           change({
+            availability: undefined,
             variants: [
               ...variants,
               {
@@ -197,7 +213,7 @@ export function ProductFields({ data, change, stage, t }) {
         {field("typeTh", t("Product type in Thai", "ประเภทสินค้าภาษาไทย"))}
       </div>
       <div className={styles.pair}>
-        {field("sku", "SKU")}
+        <Field label="SKU" value={data.sku} change={sku => change({ sku, availability: undefined })} required />
         {field("category", t("Room", "ห้อง"), {
           options: [
             ["Living", t("Living room", "ห้องนั่งเล่น")],
@@ -225,6 +241,9 @@ export function ProductFields({ data, change, stage, t }) {
           change={(v) => change({ packSize: v ? Number(v) : null })}
         />
       </div>
+      {!data.variants?.length && (
+        <AvailabilityField value={data.availability} change={availability => change({ availability })} t={t} />
+      )}
       <Combo
         t={t}
         label={t("Description", "คำอธิบาย")}

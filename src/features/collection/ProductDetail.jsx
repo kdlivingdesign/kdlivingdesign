@@ -7,6 +7,7 @@ import { PhotoViewport, PhotoZoomButton } from "../../components/PhotoZoom";
 import { setQuery, useInteractionReady, useQuery } from "../../components/QueryState";
 import { productImageProps } from "../../lib/productImages";
 import { productSearchName } from "../../lib/productNames";
+import { productAvailability } from "../../lib/productAvailability";
 import { getStartingVariant, packPriceLabel, rooms, widthInCentimetres } from "../../lib/products";
 import { asset, href, money, tr } from "../../lib/site";
 
@@ -124,6 +125,7 @@ export default function ProductDetail({ lang, product, products, channels, initi
   const t = (en, th) => tr(lang, en, th);
   const variant = product.variants?.find(option => option.sku === selectionParam("variant")) || getStartingVariant(product);
   const selected = variant || product;
+  const availability = productAvailability(selected, lang);
   const catalogPage = variant?.page ?? product.page;
   const sheetBase = asset("products/pages/page-" + catalogPage);
   const sheetTitle = t("Catalog page ", "แคตตาล็อกหน้า ") + catalogPage;
@@ -155,7 +157,7 @@ export default function ProductDetail({ lang, product, products, channels, initi
           </h1>
           <div className="price-block" aria-live="polite" aria-atomic="true">
             <span>{money(selected.price)}{packPriceLabel(product, lang)}</span>
-            <small>{variant ? t(variant.label + " only", "เฉพาะ" + variant.labelTh) : t("Catalog price", "ราคาในแคตตาล็อก")} · {widthInCentimetres(selected, lang)}</small>
+            <small>{variant ? t(variant.label + " only", "เฉพาะ" + variant.labelTh) : t("Catalog price", "ราคาในแคตตาล็อก")} · {widthInCentimetres(selected, lang)}{availability && " · " + availability.label}</small>
           </div>
           {variant && (
             <div className="variants" role="group" aria-label={t("Choose an option", "เลือกแบบ")}>

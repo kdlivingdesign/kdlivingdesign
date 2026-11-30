@@ -1,3 +1,5 @@
+import { availabilityOptions } from "../../src/lib/productAvailability.js";
+
 const slug = /^[a-z0-9][a-z0-9-]{0,79}$/;
 const photoPath = /^(?:\/assets\/[\w./-]+|\/cms-media\/[a-zA-Z0-9-]{6,90})\.(?:webp|png|jpe?g|gif)$/i;
 export const sheetNumbers = [
@@ -43,6 +45,9 @@ function image(v, relative = false) {
 function price(v) {
   ensure(typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 100000000, "Invalid price");
 }
+function availability(value) {
+  if (value != null) ensure(availabilityOptions.some(option => option.code === value), "Invalid stock status");
+}
 function bool(v, name) {
   ensure(typeof v === "boolean", "Invalid " + name);
 }
@@ -74,6 +79,7 @@ function validateProduct(id, p) {
   if (p.nameTh !== undefined) field(p.nameTh, "Thai product name");
   ensure(["Living", "Dining", "Bedroom"].includes(p.category), "Invalid room");
   price(p.price);
+  availability(p.availability);
   if (p.page != null) ensure(pagesAvailable.has(p.page), "No matching catalog sheet");
   if (p.packSize != null) integer(p.packSize, "pack size", 1, 1000);
   if (p.displayOrder != null) integer(p.displayOrder, "display order", 0, 99999);
@@ -105,6 +111,7 @@ function validateProduct(id, p) {
       ensure(object(v), "Invalid variant");
       for (const k of ["sku", "label", "labelTh", "dimensions", "dimensionsTh"]) field(v[k], k);
       price(v.price);
+      availability(v.availability);
       if (v.details) specifications(v.details);
       if (v.page != null) ensure(pagesAvailable.has(v.page), "No matching variant catalog sheet");
     }

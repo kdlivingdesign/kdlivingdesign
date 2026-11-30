@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import test from "node:test";
+import { products, rooms } from "../src/lib/products.js";
+import { productStructuredData } from "../src/lib/seo.js";
 
 // The Next export reads its origin once when modules load. Isolate each build setting.
 function searchData(siteUrl, vercelEnv = "production") {
@@ -64,4 +66,40 @@ test("Vercel production without a custom origin publishes the bilingual social c
     assert.equal(twitter.images[0].url, url);
   }
   assert.equal(robots.sitemap, origin + "/sitemap.xml");
+});
+
+test("catalog items use Google taxonomy codes and keep localized room breadcrumbs", () => {
+  for (const product of products) {
+    for (const lang of ["th", "en"]) {
+      const [item, breadcrumbs] = productStructuredData(lang, product)["@graph"];
+      assert.equal(item.category["@type"], "CategoryCode");
+      assert.equal(item.category.inCodeSet, "https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt");
+      assert.match(item.category.codeValue, /^\d+$/);
+      assert.equal(breadcrumbs.itemListElement[1].name, rooms[product.category][lang]);
+      for (const variant of item.hasVariant ?? []) assert.deepEqual(variant.category, item.category);
+    }
+  }
+  const sofa = products.find(p => p.id === "creamy-senbei-sofa");
+  const stocked = productStructuredData("en", { ...sofa, availability: "InStock" })["@graph"][0];
+  assert.equal(stocked.category.codeValue, "460");
+  assert.equal(stocked.offers.availability, "https://schema.org/InStock");
+  const custom = productStructuredData("en", { ...sofa, typeTh: "รูปแบบใหม่" });
+  assert.equal(custom["@graph"][0].category, undefined);
+});
+
+test("each size publishes its own price, URL, category and confirmed stock status", () => {
+  const table = structuredClone(products.find(p => p.id === "combination-coffee-table"));
+  table.availability = "InStock";
+  table.variants[0].availability = "OutOfStock";
+  for (const lang of ["th", "en"]) {
+    const [group] = JSON.parse(JSON.stringify(productStructuredData(lang, table)))["@graph"];
+    assert.equal(group.category.codeValue, "1395");
+    for (const [index, variant] of group.hasVariant.entries()) {
+      assert.equal(variant.offers.price, table.variants[index].price);
+      assert.equal(new URL(variant.offers.url).searchParams.get("variant"), table.variants[index].sku);
+      assert.equal(variant.category.codeValue, "1395");
+    }
+    assert.equal(group.hasVariant[0].offers.availability, "https://schema.org/OutOfStock");
+    assert.ok(!("availability" in group.hasVariant[1].offers));
+  }
 });
